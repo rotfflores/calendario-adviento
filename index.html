@@ -691,9 +691,9 @@ html[data-tema="noche"] .lacre__mitad { background: radial-gradient(circle at 34
 .album__corazon { position: absolute; right: -8%; top: 6%; width: 72%; height: auto; fill: rgba(255,255,255,.05); stroke: rgba(255,226,170,.8); stroke-width: 1.6; filter: drop-shadow(0 0 8px rgba(255,200,120,.8)); transform: rotate(9deg); }
 .album__copos i { position: absolute; font-style: normal; color: rgba(255,255,255,.45); animation: copo-gira 7s ease-in-out infinite alternate; }
 @keyframes copo-gira { from { transform: translateY(-4px) rotate(-25deg); opacity: .35; } to { transform: translateY(6px) rotate(35deg); opacity: .8; } }
-.album__vinilo { position: absolute; z-index: 1; top: 3%; right: -34%; width: 94%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, transparent 0 17%, #07070F 17.5% 19%, transparent 19.5%), repeating-radial-gradient(circle, #14131F 0 2px, #22202F 2.5px 3.5px), #14131F; box-shadow: 0 18px 40px rgba(0,0,0,.5); animation: girar 5.5s linear infinite; }
-.album__vinilo::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.16) 13%, transparent 20% 55%, rgba(255,255,255,.12) 62%, transparent 70%); }
-.album__vinilo span { position: relative; width: 33%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF0C8, #E3B055 60%, #A9751F); font: 400 1.15rem/1 var(--f-script); color: #4A2D05; }
+.album__vinilo { position: absolute; z-index: 1; top: 3%; right: -34%; width: 94%; aspect-ratio: 1; overflow: hidden; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, transparent 0 17%, #07070F 17.5% 19%, transparent 19.5%), repeating-radial-gradient(circle, #14131F 0 2px, #22202F 2.5px 3.5px), #14131F; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+.album__vinilo::before { content: ''; position: absolute; inset: 0; border-radius: inherit; animation: girar 5.5s linear infinite; /* gira el brillo, no la caja: así no ensancha la carta */ background: conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.16) 13%, transparent 20% 55%, rgba(255,255,255,.12) 62%, transparent 70%); }
+.album__vinilo span { animation: girar 5.5s linear infinite; position: relative; width: 33%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF0C8, #E3B055 60%, #A9751F); font: 400 1.15rem/1 var(--f-script); color: #4A2D05; }
 @keyframes girar { to { transform: rotate(360deg); } }
 .album__meta { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0; font: 500 .84rem/1.3 var(--f-ui); color: #C9CFF3; text-align: center; }
 .album__caras { display: inline-flex; flex: none; }
@@ -706,10 +706,12 @@ html[data-tema="noche"] .lacre__mitad { background: radial-gradient(circle at 34
 .modal.modal--escena .contenido .btn--spotify { background: linear-gradient(180deg, #1ED760, #17B24F); color: #07210F; }
 .pistas { list-style: none; margin: 0; padding: 6px; display: grid; gap: 2px; border-radius: 20px; background: rgba(5,7,28,.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); font-family: var(--f-ui); }
 .contenido > .escena__separador + .pistas { margin-top: 0; }
-.pistas a { display: grid; grid-template-columns: 26px 44px minmax(0, 1fr) 24px; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border-radius: 14px; color: inherit; text-decoration: none; transition: background-color .2s, transform .2s; }
+.pistas a { display: grid; grid-template-columns: 22px 58px minmax(0, 1fr) 22px; align-items: center; gap: 12px; padding: 7px 10px 7px 6px; border-radius: 14px; color: inherit; text-decoration: none; transition: background-color .2s, transform .2s; }
 .pistas a:hover, .pistas a:focus-visible { background: rgba(255,255,255,.1); transform: translateX(3px); }
 .pistas__num { font: 600 .72rem/1 var(--f-ui); color: #8F9AD6; text-align: center; }
-.pistas__arte { width: 44px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; font-size: 1.15rem; color: rgba(255,255,255,.92); background: linear-gradient(145deg, hsl(var(--tono) 76% 64%), hsl(calc(var(--tono) + 46) 66% 34%)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.pistas__arte { width: 58px; height: 58px; object-fit: cover; display: grid; place-items: center; border-radius: 11px; font-size: 1.15rem; color: rgba(255,255,255,.92); background: linear-gradient(145deg, hsl(var(--tono) 76% 64%), hsl(calc(var(--tono) + 46) 66% 34%)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+img.pistas__arte { display: block; box-shadow: 0 8px 18px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.18); transition: transform .25s; }
+.pistas a:hover img.pistas__arte { transform: scale(1.07) rotate(-2deg); }
 .pistas__datos { min-width: 0; }
 .pistas__datos strong { display: block; font: 600 .93rem/1.25 var(--f-ui); color: #fff; }
 .pistas__datos small { display: block; font: 400 .78rem/1.35 var(--f-ui); color: #A9B2E2; }
@@ -781,6 +783,9 @@ html[data-tema="noche"] .lacre__mitad { background: radial-gradient(circle at 34
 .postal__marco.lista .postal__cargando { display: none; }
 .postal__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .postal__nota { margin: 0; font: 500 .82rem/1.4 var(--f-ui); color: #BCC6F4; text-align: center; }
+.modal .postal .btn--tinta { background: linear-gradient(180deg, #FFE7AE, #DCA84A); color: #2B1A04; box-shadow: 0 10px 26px rgba(220,168,74,.3); }
+.modal .postal .btn--papel { background: rgba(255,255,255,.12); color: #F5F2FF; box-shadow: inset 0 0 0 1px rgba(240,204,128,.45); }
+.modal .postal .btn:disabled { opacity: .5; cursor: default; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -992,7 +997,8 @@ const DIAS = [
     regalo: { modelo: 'casaJengibre', nombre: 'Casa de jengibre', nota: 'La primera casita de la temporada. La de verdad la armamos juntos.' },
     vale: { titulo: 'Un día de casa de jengibre', detalle: 'Armamos y decoramos juntos una casita de jengibre de verdad.',
       incluye: ['El kit completo: galletas, glaseado y dulces para decorar', 'Chocolate caliente y villancicos de fondo', 'Fotos del resultado (aunque se nos caiga el techo)'],
-      vigencia: 'El fin de semana que elijas de diciembre.' } },
+      vigencia: 'El fin de semana que elijas de diciembre.' },
+    postal: true }, // postal para presumir el regalo desde la primera noche
 
   { dia: 2, tipo: 'foto', titulo: 'La primera foto',
     foto: 'media/foto-primera.webp', pie: 'El día que empezó todo',
@@ -1086,7 +1092,14 @@ Cuando la veo me acuerdo de los nervios, de las ganas de volver a verte y de que
 
   { dia: 18, tipo: 'playlist', titulo: 'Nuestra playlist de Navidad',
     spotify: 'https://open.spotify.com/playlist/37i9dQZF1DX0Yxoavh5qJV', // pega aquí el enlace de tu playlist
-    lista: ['All I Want for Christmas Is You — Mariah Carey', 'Last Christmas — Wham!', 'Feliz Navidad — José Feliciano', 'Underneath the Tree — Kelly Clarkson', 'It’s Beginning to Look a Lot Like Christmas — Michael Bublé', 'Mistletoe — Justin Bieber'],
+    lista: [ // portada: la imagen del álbum (en media/portadas/)
+      { titulo: 'All I Want for Christmas Is You', artista: 'Mariah Carey', portada: 'media/portadas/all-i-want-for-christmas.jpg' },
+      { titulo: 'Last Christmas', artista: 'Wham!', portada: 'media/portadas/last-christmas.jpg' },
+      { titulo: 'Feliz Navidad', artista: 'José Feliciano', portada: 'media/portadas/feliz-navidad.jpg' },
+      { titulo: 'Underneath the Tree', artista: 'Kelly Clarkson', portada: 'media/portadas/underneath-the-tree.jpg' },
+      { titulo: 'It’s Beginning to Look a Lot Like Christmas', artista: 'Michael Bublé', portada: 'media/portadas/christmas-michael-buble.jpg' },
+      { titulo: 'Mistletoe', artista: 'Justin Bieber', portada: 'media/portadas/mistletoe.jpg' }
+    ],
     texto: `Hice una playlist para que diciembre suene a nosotros. Guárdala en tu Spotify y ponla mientras envuelves regalos, cocinas o manejas (y piensa un poquito en mí).` },
 
   { dia: 19, regalo: { modelo: 'arbol', nombre: 'Arbolito con luces', nota: 'Para nuestra ruta de luces.' }, tipo: 'reto', titulo: 'Ruta de luces',
@@ -1512,7 +1525,12 @@ function renderizar(d) {
   const f = document.createDocumentFragment();
   const poner = (...nodos) => nodos.forEach((n) => { if (n) f.append(n); }); // ignora medios vacíos
   const falta = (que) => PRUEBA ? crear('p', { className: 'aviso-prueba', texto: `🛠️ Modo prueba: falta ${que} en la noche ${d.dia}. Este aviso no lo ve tu pareja.` }) : null;
-  if (d.tipo === 'vale') { if (d.regalo) poner(figuraRegalo(d)); poner(bloqueVale(d)); return f; } // pases y cupones: solo el cupón
+  if (d.tipo === 'vale') { // pases y cupones: el cupón (y la postal si la noche tiene «postal: true»)
+    if (d.regalo) poner(figuraRegalo(d));
+    poner(bloqueVale(d));
+    if (d.postal) poner(separador('Presume tu regalo'), bloquePostal(d));
+    return f;
+  }
   if (d.regalo) poner(figuraRegalo(d));
   if ('foto' in d) poner(d.foto ? crear('figure', { className: 'polaroid' }, crear('img', { src: d.foto, alt: nombres(d.pie || d.titulo), loading: 'lazy' }), d.pie ? crear('figcaption', { texto: nombres(d.pie) }) : null) : falta('la foto (campo foto)'));
   if ('fotos' in d) poner(d.fotos.length ? crear('div', { className: 'galeria' }, ...d.fotos.map((src, i) => crear('img', { src, alt: `Foto ${i + 1} de ${d.fotos.length}`, loading: 'lazy' }))) : falta('las fotos (campo fotos)'));
@@ -1537,7 +1555,7 @@ function renderizar(d) {
   if (d.tipo === 'reto') poner(bloqueReto(d));
   if (d.pista) poner(crear('p', { className: 'pista', html: nombres(d.pista) }));
   if (d.archivo?.url) poner(crear('div', { className: 'acciones' }, crear('a', { className: 'btn btn--tinta', href: d.archivo.url, download: '', target: '_blank', rel: 'noopener', html: `${usar('descarga')}<span>${d.archivo.texto || 'Descargar'}</span>` })));
-  if (d.postal) poner(bloquePostal());
+  if (d.postal) poner(separador('Presume tu regalo'), bloquePostal(d));
   return f;
 }
 const usar = (nombre, clase = 'btn__icono') => `<svg class="${clase}" viewBox="0 0 24 24" aria-hidden="true"><use href="#l-${nombre}"/></svg>`;
@@ -1724,7 +1742,18 @@ function escenaCine(d) {
 
 // Playlist como un disco de colección: portada, vinilo girando y canciones que se abren en Spotify
 function escenaPlaylist(d) {
-  const canciones = (d.lista || []).map((x) => { const [titulo, artista] = nombres(x).split(/\s+[—–]\s+/); return { titulo, artista: artista || '' }; });
+  const canciones = (d.lista || []).map((x) => { // objeto { titulo, artista, portada } o texto «Título — Artista»
+    if (typeof x === 'object') return { titulo: nombres(x.titulo || ''), artista: nombres(x.artista || ''), portada: x.portada || '' };
+    const [titulo, artista] = nombres(x).split(/\s+[—–]\s+/);
+    return { titulo, artista: artista || '', portada: '' };
+  });
+  const caratula = (c, i) => { // la imagen del álbum; si falta, un cuadro de color con una nota
+    const nota = () => crear('span', { className: 'pistas__arte', style: `--tono:${(i * 53 + 318) % 360}`, 'aria-hidden': 'true', texto: '♪' });
+    if (!c.portada) return nota();
+    const img = crear('img', { className: 'pistas__arte', src: c.portada, alt: '', width: 58, height: 58, loading: 'lazy' });
+    img.addEventListener('error', () => img.replaceWith(nota()), { once: true });
+    return img;
+  };
   const iniciales = [CONFIG.de, CONFIG.para].map((n) => n.charAt(0));
   const copos = Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 37 + 9) % 94}%;top:${(i * 53 + 7) % 90}%;font-size:${8 + (i % 4) * 4}px;animation-delay:-${(i * 0.7).toFixed(1)}s">❄</i>`).join('');
   const arte = crear('div', { className: 'album__arte', html: `<span class="album__copos" aria-hidden="true">${copos}</span><svg class="album__corazon" viewBox="0 0 220 200" aria-hidden="true"><path d="M${CURVA_CORAZON(0, Math.PI * 2, 120)}Z"/></svg>` });
@@ -1738,7 +1767,7 @@ function escenaPlaylist(d) {
   const lista = crear('ol', { className: 'pistas' }, ...canciones.map((c, i) => crear('li', {},
     crear('a', { href: `https://open.spotify.com/search/${encodeURIComponent(`${c.titulo} ${c.artista}`)}`, target: '_blank', rel: 'noopener', 'aria-label': `Abrir «${c.titulo}»${c.artista ? ` de ${c.artista}` : ''} en Spotify` },
       crear('span', { className: 'pistas__num', texto: String(i + 1).padStart(2, '0') }),
-      crear('span', { className: 'pistas__arte', style: `--tono:${(i * 53 + 318) % 360}`, 'aria-hidden': 'true', texto: '♪' }),
+      caratula(c, i),
       crear('span', { className: 'pistas__datos' }, crear('strong', { texto: c.titulo }), c.artista ? crear('small', { texto: c.artista }) : null),
       crear('span', { className: 'pistas__ir', html: ICONO_SPOTIFY })))));
   const encabezado = crear('h3', { className: 'escena__separador' }, crear('span', { className: 'ecualizador', 'aria-hidden': 'true', html: '<i></i><i></i><i></i><i></i>' }), crear('span', { texto: 'Nuestras canciones' }));
@@ -1824,14 +1853,16 @@ function escenaFinal(d) {
   if (d.video) poner(separador('Un mensaje para ti'), crear('div', { className: 'marco-oro' }, bloqueVideo(d.video, d.formatoVideo)));
   if (d.audio) poner(crear('audio', { controls: true, preload: 'none', src: d.audio }));
   if (d.pista) poner(crear('div', { className: 'pista-regalo' }, crear('span', { className: 'pista-regalo__icono', html: usar('regalo', '') }), crear('p', { html: nombres(d.pista) })));
-  if (d.postal) poner(separador('Presume tu regalo'), bloquePostal());
+  if (d.postal) poner(separador('Presume tu regalo'), bloquePostal(d));
   if (d.posdata) poner(crear('p', { className: 'pista', html: `<b>P. D.</b> ${nombres(d.posdata)}` }));
   return f;
 }
 
-// Postal vertical (1080 × 1920) para historias o estados: la casita, la foto, el corazón y las estrellas
+// Postal vertical (1080 × 1920) para historias o estados: la casita, la foto, el corazón y las estrellas.
+// El 24 presume el calendario completo; las otras noches muestran su cajón abierto con la etiqueta «Hoy».
 const cargarImagen = (src) => new Promise((listo) => { const i = new Image(); i.onload = () => listo(i); i.onerror = () => listo(null); i.src = src; });
-async function crearPostal(conImagenes = true) {
+async function crearPostal(noche = TOTAL, conImagenes = true) {
+  const esFinal = noche === TOTAL;
   try { await Promise.all(['500 150px "Bodoni Moda"', '400 130px Parisienne', '400 40px Outfit', '600 30px Outfit'].map((f) => document.fonts.load(f))); } catch { /* fuentes del sistema */ }
   const base = 'media/casa/noche';
   const [calle, fondo, cajones, adornos, foto] = conImagenes
@@ -1866,7 +1897,7 @@ async function crearPostal(conImagenes = true) {
   const [t1, t2] = CONFIG.titulo.split(/<em>|<\/em>/);
   texto(sinEtiquetas(t1).trim(), 292, '500 150px "Bodoni Moda", Georgia, serif', '#F8F9FF', { sombra: 'rgba(143,216,255,.55)' });
   if (t2) texto(t2.trim(), 408, '400 136px Parisienne, cursive', degradado(0, 300, 0, 430, [[0, '#FFE6F4'], [0.5, '#FF9AD2'], [1, '#F3C985']]), { sombra: 'rgba(255,111,199,.6)' });
-  texto(`Un regalo de ${CONFIG.de}, hecho solo para mí`, 490, '400 40px Outfit, sans-serif', '#FFD3EA');
+  texto(esFinal ? `Un regalo de ${CONFIG.de}, hecho solo para mí` : noche === 1 ? `Hoy empezó mi regalo de ${CONFIG.de} ♥` : `Voy en la noche ${noche} de mi regalo ♥`, 490, '400 40px Outfit, sans-serif', '#FFD3EA');
   // la casita (las mismas imágenes del calendario) con sus luces encendidas
   const CASA = { x0: -200, y0: 60, ancho: 1400, alto: 1600 }, escala = 900 / CASA.alto, ox = W / 2 - (500 - CASA.x0) * escala, oy = 520;
   const aLienzo = (u, v) => [ox + (u - CASA.x0) * escala, oy + (v - CASA.y0) * escala];
@@ -1874,8 +1905,15 @@ async function crearPostal(conImagenes = true) {
     const capa = (img, vx0, vy0, vw) => { const k = img.width / vw; x.drawImage(img, (CASA.x0 - vx0) * k, (CASA.y0 - vy0) * k, CASA.ancho * k, CASA.alto * k, ox, oy, CASA.ancho * escala, CASA.alto * escala); };
     capa(fondo, -260, 20, 1520);
     if (cajones) { const [px, py] = aLienzo(60, 150); x.drawImage(cajones, px, py, 780 * escala, 1395 * escala); }
+    if (!esFinal) { // el cajón de esa noche, abierto y con luz
+      const [cx, cy, cw, ch] = CAJONES[noche], k = fondo.width / 1520, [px, py] = aLienzo(cx, cy), w = cw * escala, a = ch * escala;
+      x.drawImage(fondo, (cx + 260) * k, (cy - 20) * k, cw * k, ch * k, px, py, w, a);
+      x.save(); x.globalCompositeOperation = 'lighter'; halo(px + w / 2, py + a * 0.7, w, '#FF9E3D', 0.8); x.restore();
+      if (cajones) { const kc = cajones.width / 780; x.drawImage(cajones, (cx - 60) * kc, (cy - 150) * kc, cw * kc, ch * kc, px - 3, py + a * 0.76, w + 6, a * 0.3); }
+    }
     capa(adornos, -260, 20, 1520);
     for (let dia = 1; dia <= TOTAL; dia++) { // números de los cajones
+      if (!esFinal && dia === noche) continue;
       const [cx, cy, cw, ch] = CAJONES[dia], puerta = dia === 14 || dia === 15;
       const [px, py] = aLienzo(cx + cw / 2, puerta ? cy + ch * 0.28 : cy + ch / 2 + 6);
       texto(String(dia), py + 16 * escala, `600 ${Math.round(44 * escala)}px "Bodoni Moda", Georgia, serif`, '#8A5718', { cx: px });
@@ -1889,6 +1927,14 @@ async function crearPostal(conImagenes = true) {
       const [mx, my] = aLienzo(D.medallon[0], D.medallon[1] + 14);
       texto(`${CONFIG.para.charAt(0)}&${CONFIG.de.charAt(0)}`, my, `400 ${Math.round(48 * escala)}px Parisienne, cursive`, '#5C3305', { cx: mx });
     }
+    if (!esFinal) { // el número dentro del cajón abierto y la etiqueta «¡Hoy!»
+      const [cx, cy, cw, ch] = CAJONES[noche], [px, py] = aLienzo(cx + cw / 2, cy);
+      texto(String(noche), py + ch * escala * 0.55, `600 ${Math.round(54 * escala)}px "Bodoni Moda", Georgia, serif`, '#FFF4DC', { cx: px, sombra: 'rgba(255,180,90,.95)' });
+      x.save(); x.shadowColor = 'rgba(255,111,199,.95)'; x.shadowBlur = 26; x.fillStyle = '#E0479D'; x.beginPath(); caja(px - 56, py - 40, 112, 40, 20); x.fill(); x.restore();
+      texto('¡HOY!', py - 12, '600 24px Outfit, sans-serif', '#FFFFFF', { cx: px + 2, espaciado: 3 });
+      x.fillStyle = '#FFE7A8';
+      [[-92, -6, 11], [84, -30, 14], [98, 38, 8], [-76, 58, 7]].forEach(([dx, dy, r]) => { x.beginPath(); trazarDestello(x, px + dx, py + dy, r); x.fill(); });
+    }
   }
   // foto tipo polaroid
   if (foto) {
@@ -1899,36 +1945,38 @@ async function crearPostal(conImagenes = true) {
     x.restore();
   }
   // tarjeta de cristal: el corazón de estrellas y cuántas encendió
-  const vistas = new Set(estado.visitadas.filter((n) => n >= 1 && n <= TOTAL));
+  const vistas = new Set(estado.visitadas.filter((n) => n >= 1 && n <= noche));
+  if (!esFinal) vistas.add(noche); // la estrella de esa noche siempre va encendida
   x.save(); x.beginPath(); caja(90, 1478, 900, 288, 40); x.fillStyle = 'rgba(14,18,62,.74)'; x.fill(); x.strokeStyle = 'rgba(244,206,128,.6)'; x.lineWidth = 2; x.stroke(); x.restore();
   const ex = 1.16, hx0 = 140, hy0 = 1506, P = PUNTOS.map(([px, py]) => [hx0 + px * ex, hy0 + py * ex]);
   x.save();
   x.beginPath(); P.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.closePath();
   const relleno = x.createRadialGradient(hx0 + 110 * ex, hy0 + 80 * ex, 10, hx0 + 110 * ex, hy0 + 100 * ex, 130);
-  relleno.addColorStop(0, 'rgba(255,120,185,.85)'); relleno.addColorStop(1, 'rgba(150,20,90,.35)'); x.fillStyle = relleno; x.fill();
+  relleno.addColorStop(0, `rgba(255,120,185,${esFinal ? 0.85 : 0.38})`); relleno.addColorStop(1, `rgba(150,20,90,${esFinal ? 0.35 : 0.14})`); x.fillStyle = relleno; x.fill();
   x.shadowColor = 'rgba(255,205,110,.95)'; x.shadowBlur = 14; x.strokeStyle = '#F6D18A'; x.lineWidth = 2.6; x.stroke();
   P.forEach(([px, py], i) => { x.fillStyle = vistas.has(i + 1) ? '#FFE7A8' : 'rgba(220,226,255,.45)'; x.beginPath(); trazarDestello(x, px, py, vistas.has(i + 1) ? 12 : 7); x.fill(); });
   x.restore();
-  texto(`${vistas.size} de ${TOTAL}`, 1600, '500 96px "Bodoni Moda", Georgia, serif', '#FFD98F', { cx: 720, ancho: 460 });
-  texto('estrellas encendidas', 1654, '400 38px Outfit, sans-serif', '#F3F4FF', { cx: 720, ancho: 460 });
-  texto(`24 noches · Nochebuena ${CONFIG.anio}`, 1714, '600 28px Outfit, sans-serif', '#9FD8FF', { cx: 720, ancho: 460 });
+  texto(esFinal ? `${vistas.size} de ${TOTAL}` : `Noche ${noche}`, 1600, '500 96px "Bodoni Moda", Georgia, serif', '#FFD98F', { cx: 720, ancho: 460 });
+  texto(esFinal ? 'estrellas encendidas' : `de ${TOTAL} sorpresas`, 1654, '400 38px Outfit, sans-serif', '#F3F4FF', { cx: 720, ancho: 460 });
+  texto(esFinal ? `24 noches · Nochebuena ${CONFIG.anio}` : `Faltan ${TOTAL - noche} · Nochebuena el 24`, 1714, '600 28px Outfit, sans-serif', '#9FD8FF', { cx: 720, ancho: 460 });
   texto(`Para ${CONFIG.para}, con amor de ${CONFIG.de}`, CONFIG.marcaPostal ? 1814 : 1840, '400 62px Parisienne, cursive', '#FFC9E4', { sombra: 'rgba(255,111,199,.55)' });
   if (CONFIG.marcaPostal) texto(CONFIG.marcaPostal, 1854, '600 24px Outfit, sans-serif', 'rgba(215,225,255,.75)', { espaciado: 4 });
   try {
     return await new Promise((listo, fallo) => c.toBlob((b) => (b ? listo(b) : fallo(new Error('sin imagen'))), 'image/jpeg', 0.92));
   } catch (error) { // abierta como archivo suelto, el navegador no deja copiar las imágenes: se hace sin ellas
-    if (conImagenes) return crearPostal(false);
+    if (conImagenes) return crearPostal(noche, false);
     throw error;
   }
 }
-function bloquePostal() {
+function bloquePostal(d) {
+  const noche = d.dia, esFinal = noche === TOTAL;
   const imagen = crear('img', { className: 'postal__imagen', alt: 'Tu postal para compartir' });
   const aviso = crear('span', { className: 'postal__cargando', texto: 'Creando tu postal…' });
   let archivo = null, direccion = '';
   const bajar = () => { descargar(archivo, archivo.name); };
   const compartir = boton('', 'btn--tinta', () => {
     if (!archivo) return;
-    if (navigator.canShare?.({ files: [archivo] })) navigator.share({ files: [archivo], text: 'Mira mi regalo de Adviento ✨' }).catch((e) => { if (e.name !== 'AbortError') bajar(); });
+    if (navigator.canShare?.({ files: [archivo] })) navigator.share({ files: [archivo], text: esFinal ? 'Mira mi regalo de Adviento ✨' : '¡Mira lo que me regalaron! ✨' }).catch((e) => { if (e.name !== 'AbortError') bajar(); });
     else { bajar(); toast('🖼️ Tu postal se descargó. Súbela a tus historias.'); }
   });
   compartir.innerHTML = `${ICONO_COMPARTIR}<span>Compartir mi regalo</span>`;
@@ -1938,13 +1986,13 @@ function bloquePostal() {
   const marco = crear('div', { className: 'postal__marco' }, imagen, aviso);
   let vigente = true;
   alCerrarEscena(() => { vigente = false; if (direccion) URL.revokeObjectURL(direccion); });
-  crearPostal().then((blob) => { // se prepara antes de tocar «Compartir»: el celular solo comparte al instante del toque
+  crearPostal(noche).then((blob) => { // se prepara antes de tocar «Compartir»: el celular solo comparte al instante del toque
     if (!vigente) return;
-    archivo = new File([blob], `mi-calendario-adviento-${CONFIG.anio}.jpg`, { type: 'image/jpeg' });
+    archivo = new File([blob], `mi-calendario-adviento-${CONFIG.anio}${esFinal ? '' : `-noche-${noche}`}.jpg`, { type: 'image/jpeg' });
     direccion = URL.createObjectURL(blob); imagen.src = direccion; marco.classList.add('lista');
     compartir.disabled = guardarBoton.disabled = false;
   }).catch(() => { aviso.textContent = 'No pude crear la postal en este navegador.'; });
-  return crear('div', { className: 'postal' }, marco, crear('div', { className: 'postal__acciones' }, compartir, guardarBoton), crear('p', { className: 'postal__nota', texto: 'Hecha para tus historias o tu estado de WhatsApp.' }));
+  return crear('div', { className: 'postal' }, marco, crear('div', { className: 'postal__acciones' }, compartir, guardarBoton), crear('p', { className: 'postal__nota', texto: esFinal ? 'Hecha para tus historias o tu estado de WhatsApp.' : 'Cuenta a todos que empezó tu calendario: súbela a tus historias.' }));
 }
 
 /* ---------- 10. Sonido sintetizado (sin archivos): madera, campanas y cajita musical ---------- */

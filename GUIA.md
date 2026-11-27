@@ -79,7 +79,7 @@ Archivos del calendario: [index.html](index.html), con las librerías en `vendor
 
 | Noche | Título | Tipo | Qué es | Versión express (≈5 min) | Versión premium |
 |---|---|---|---|---|---|
-| 1 | Un día de casa de jengibre | Vale + regalo 3D | Casa de jengibre 3D para desenvolver. Debajo, el vale para armar una de verdad juntos | Vale de plantilla | Kit real de casa de jengibre entregado con el vale |
+| 1 | Un día de casa de jengibre | Vale + regalo 3D | Casa de jengibre 3D para desenvolver, el vale para armar una de verdad juntos y la postal «Hoy empezó mi regalo» para presumir | Vale de plantilla | Kit real de casa de jengibre entregado con el vale |
 | 2 | La primera foto | Foto | La foto más antigua juntos y lo que se sintió ese día | 1 foto + 2 líneas | Antes y después con fecha y lugar |
 | 3 | Nuestra canción | Canción | Su canción suena en la página, con reproductor propio y botones para adelantar o regresar 10 s | MP3 de la canción | Dedicatoria grabada o cover de quien regala |
 | 4 | Vale por una tarde de café y postre | Vale | Café, postre y plática sin celulares | Vale de plantilla | Reservación en su cafetería favorita |
@@ -96,7 +96,7 @@ Archivos del calendario: [index.html](index.html), con las librerías en `vendor
 | 15 | Un mensaje que no esperabas | Video | Mensajes de amistades y familia | Video de quien regala | Compilado de 4 a 6 personas (60–90 s) editado |
 | 16 | Nuestra posada | Vale + piñata 3D | La piñata se rompe con 5 golpes y libera el vale de la posada | Vale de plantilla | Mini piñata real, bengalas y ponche |
 | 17 | Vale por una sesión de skincare | Vale | Spa en casa para dos | Vale de plantilla | Kit de mascarillas y parches para ojos |
-| 18 | Nuestra playlist de Navidad | Playlist | Disco de colección con vinilo girando, canciones que se abren en Spotify y «Guardar en Spotify» | Enlace a una playlist pública | Playlist propia con portada personalizada |
+| 18 | Nuestra playlist de Navidad | Playlist | Disco de colección con vinilo girando, portadas de los álbumes, canciones que se abren en Spotify y «Guardar en Spotify» | Enlace a una playlist pública | Playlist propia con portada personalizada |
 | 19 | Ruta de luces | Reto + 3D | Salir a ver luces navideñas, con un arbolito 3D | Pasos de plantilla | Ruta en su ciudad con 3 paradas en Google Maps |
 | 20 | Vale comodín | Vale | Un «sí» a lo que pida | Vale de plantilla | Vale dorado impreso |
 | 21 | La noche más larga del año | Carta + 3D (+ audio) | Solsticio de invierno (21 dic), con una vela 3D | Texto | Audio con música |
@@ -446,9 +446,10 @@ carga de la página
 | `lugar: { nombre, detalle, cuando, plan: [], mapa }` | Tarjeta con dónde, cuándo y qué van a hacer, más el botón «Cómo llegar» |
 | `manuscrita: { imagen, descarga }` | Foto o escaneo de una carta a mano, con botón para descargarla (`descarga` es el nombre del archivo que se guarda) |
 | `spotify` | Enlace de la playlist: botón de reproducir y «Guardar en Spotify» |
-| `lista` | Lista con corazones. En la playlist, cada canción se escribe «Título — Artista» y al tocarla se busca en Spotify |
+| `lista` | Lista con corazones. En la playlist, cada canción es `{ titulo, artista, portada }` (la imagen del álbum, en `media/portadas/`) o el texto «Título — Artista»; al tocarla se busca en Spotify |
 | `pasos`, `ingredientes`, `preguntas` | Retos, recetas y preguntas |
-| `posdata`, `pista`, `archivo: { url, texto }`, `postal`, `firma` | Extras de la carta |
+| `posdata`, `pista`, `archivo: { url, texto }`, `firma` | Extras de la carta |
+| `postal: true` | Muestra la postal para compartir. En la noche 24 presume el calendario completo; en las demás, su cajón abierto con «¡Hoy!» y cuántas sorpresas faltan (la demo la usa en el 1 y el 24) |
 
 Los medios se reconocen solos:
 
@@ -510,6 +511,7 @@ Para regenerar `demo-desbloqueado.html` después de cambiar `index.html`:
 | El enlace se puede reenviar | Otra persona lo abre | Ruta no adivinable por regalo (`/r/sofia-diego-8f3k2/`) más `noindex`. Si hiciera falta, un código de acceso en la misma función |
 | Videos de fondo bajados de TikTok | Son de otros creadores (aparecen sus nombres de usuario) | Para un regalo privado el riesgo es bajo. Para vender el calendario, pide permiso a los creadores o usa videos con licencia (Pexels, Mixkit) |
 | Canciones comerciales en `media/` | Tienen derechos de autor | En un regalo privado con enlace no adivinable el riesgo es bajo. No las uses en demos públicas, en tu publicidad ni en videos para redes; ahí usa música libre de regalías (Pixabay Music) |
+| Portadas de álbumes (`media/portadas/`) | Son de las disqueras (bajadas del catálogo de iTunes, de Apple) | En un regalo privado el riesgo es bajo. No las uses en publicidad, en demos públicas ni para vender el calendario; ahí usa tus propias imágenes o quita `portada` |
 
 **Mitigación recomendada:** una Netlify Function de unas 20 líneas. Mueve el array `DIAS` a un archivo del servidor:
 
@@ -622,6 +624,7 @@ node src/renderizar-casa.mjs
 | Melodía de fondo | `.mp3` | Ya incluida | «Noche de paz» (Gruber, 1818, dominio público) en cajita musical, generada con código: `media/melodia-diciembre.mp3` |
 | Videos de fondo | `.mp4` H.264 vertical (576 × 1024), sin audio, menos de 4 MB, con su portada `.jpg` | Opcional | Los de la demo vienen de TikTok (ver §4.6). Recórtales anuncios del final y hazlos repetir sin salto con ffmpeg |
 | Video «Mi día favorito» (noche 10) | `.mp4` H.264 cuadrado (720 × 720), sin audio, menos de 5 MB, con portada `.jpg` | Sí | Quien regala (en CapCut: formato 1:1 y sin sonido). El de la demo une clips de Mixkit (licencia libre) |
+| Portadas de la playlist (noche 18) | `.jpg` cuadrada de unos 400 × 400 en `media/portadas/` | Opcional | Descarga la portada de cada álbum; sin imagen se ve un cuadro de color con una nota |
 | Videos (noches 15 y 24) | `.mp4` H.264 en 720p o YouTube no listado | Sí | Quien regala; edítalos con CapCut. Los de la demo son de Mixkit (licencia libre) |
 | Imagen para compartir (`og:image`) | JPG de 1200×630 | Muy recomendado | Canva o el prompt 1 de abajo |
 | Casita 3D (3 imágenes de noche y 3 de día) | Render propio hecho con código (`src/casa3d.js`) | Ya incluidas | — |
