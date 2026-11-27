@@ -87,8 +87,8 @@ Archivos del calendario: [index.html](index.html), con las librerías en `vendor
 | 6 | Vale por una noche de película | Vale | Película, palomitas y cobija | Vale de plantilla | Caja física de palomitas y chocolate |
 | 7 | Volvamos a donde nos conocimos | Plan + 3D | Esfera de nieve 3D y una tarjeta con dónde, cuándo y qué van a hacer, más el botón «Cómo llegar» | Lugar, fecha y hora reales | La foto de ese día para recrearla en el mismo lugar |
 | 8 | Vale por una tarde de juegos de mesa | Vale | Juegos, botanas y revancha incluida | Vale de plantilla | Un juego de mesa nuevo envuelto |
-| 9 | Reto: una cita sin celulares | Reto | 2 horas sin pantallas en 4 pasos, con botón «cumplido» | Pasos de plantilla | Kit: playlist, receta y juego de cartas impreso |
-| 10 | Tu aguinaldo | Vale | Un sobre con dinero para un capricho (el monto se edita) | Vale con el monto | Sobre decorado entregado en persona |
+| 9 | Vale por una cita sin celulares | Vale | Cupón dorado para dos horas sin pantallas | Vale de plantilla | Cena o plan preparado por quien regala |
+| 10 | Mi día favorito | Video | Video cuadrado con frases por momento, barra por capítulos y botón «Me encanta» | Un video suyo de 20–30 s | Varios clips unidos de un día juntos |
 | 11 | Ponche para dos | Receta + 3D | Ponche mexicano paso a paso, con una taza 3D | Receta en texto | Video vertical preparándolo |
 | 12 | Una carta hecha a mano | Carta a mano | Foto o escaneo de una carta escrita a mano, que se ve en grande y se descarga | Foto con el celular | Escaneo con buena luz y la carta física guardada para el 24 |
 | 13 | Vale por un masaje sin prisa | Vale | 20 minutos, crema y música | Vale de plantilla | Crema o aceite de regalo |
@@ -96,7 +96,7 @@ Archivos del calendario: [index.html](index.html), con las librerías en `vendor
 | 15 | Un mensaje que no esperabas | Video | Mensajes de amistades y familia | Video de quien regala | Compilado de 4 a 6 personas (60–90 s) editado |
 | 16 | Nuestra posada | Vale + piñata 3D | La piñata se rompe con 5 golpes y libera el vale de la posada | Vale de plantilla | Mini piñata real, bengalas y ponche |
 | 17 | Vale por una sesión de skincare | Vale | Spa en casa para dos | Vale de plantilla | Kit de mascarillas y parches para ojos |
-| 18 | Nuestra playlist de Navidad | Playlist | Canciones numeradas y botón «Guardar en Spotify» | Enlace a una playlist pública | Playlist propia con portada personalizada |
+| 18 | Nuestra playlist de Navidad | Playlist | Disco de colección con vinilo girando, canciones que se abren en Spotify y «Guardar en Spotify» | Enlace a una playlist pública | Playlist propia con portada personalizada |
 | 19 | Ruta de luces | Reto + 3D | Salir a ver luces navideñas, con un arbolito 3D | Pasos de plantilla | Ruta en su ciudad con 3 paradas en Google Maps |
 | 20 | Vale comodín | Vale | Un «sí» a lo que pida | Vale de plantilla | Vale dorado impreso |
 | 21 | La noche más larga del año | Carta + 3D (+ audio) | Solsticio de invierno (21 dic), con una vela 3D | Texto | Audio con música |
@@ -127,10 +127,10 @@ Archivos del calendario: [index.html](index.html), con las librerías en `vendor
 
 1. **La chimenea:** al tocar el cajón 24 se encienden en cadena todas las luces de la casa. Luego se abre el cajón y cae una lluvia dorada que termina en un destello que llena la pantalla. Si no hay música de fondo, suena «Noche de paz» en cajita musical.
 2. **El regalo:** un oso de peluche en 3D para desenvolver.
-3. **La constelación:** un corazón de 24 estrellas. Se encienden las noches que abrió y se unen las noches seguidas.
+3. **El corazón de estrellas:** al abrir, 24 estrellas se encienden mientras se dibuja un corazón dorado que se llena, late y suelta corazones. Se puede tocar para que vuelva a latir. Se ven encendidas las noches que abrió.
 4. **Mensaje emotivo:** la carta más larga del calendario, con el video-mensaje de quien regala.
 5. **Puente al mundo real:** la pista lleva al regalo físico («búscalo donde guardamos las cobijas»).
-6. **Descarga especial:** «Descargar nuestra postal» genera en el navegador un PNG de 1080×1350 con la constelación, los nombres y el año. Sirve para guardar o subir a historias, y es publicidad orgánica para ti.
+6. **Postal para presumir:** una imagen vertical de 1080×1920 con la casita, una foto, el corazón y cuántas estrellas encendió. «Compartir mi regalo» abre el menú de compartir del celular (WhatsApp, Instagram…) y «Descargar» la guarda. Es publicidad orgánica para ti: pon tu marca en `marcaPostal`.
 7. **Opcional:** un PDF con la carta para imprimir, usando el campo `archivo: { url, texto }`.
 
 ### 2.2 Qué pedirle a quien regala (formulario de personalización)
@@ -273,7 +273,9 @@ De día se usan las mismas capas con el prefijo `dia-`. Las imágenes se generan
 | Romper lacre | Timeline | Dos mitades que caen, la solapa gira y la carta sube |
 | Cupón | Timeline + canvas-confetti | El boleto sale del cajón, lo cruza un brillo y caen estrellitas |
 | Regalos 3D | three.js | La caja se desenvuelve, cada regalo reacciona al tocarlo y la piñata se rompe con lluvia de dulces |
-| Constelación | `DrawSVGPlugin` | El corazón se dibuja en la carta del 24 |
+| Corazón de estrellas | `DrawSVGPlugin` y `MotionPathPlugin` | Dos cometas dibujan el corazón, las estrellas se encienden y late en la carta del 24 |
+| Mi día favorito | CSS y video | El título aparece y se va, cada frase entra con desenfoque y «Me encanta» suelta corazones |
+| Playlist | CSS y GSAP | El vinilo gira y las canciones entran una por una |
 | Gran final | Timeline + canvas-confetti | Luces en cadena, lluvia dorada y destello |
 | Velas | CSS `@keyframes` | Las llamas de los candelabros titilan |
 
@@ -300,7 +302,7 @@ Con `prefers-reduced-motion` no hay intro, ni sobre, ni confeti, ni humo, y las 
 - **Vales:** «Canjear por WhatsApp» abre el chat con el mensaje listo y cae el sello «CANJEADO».
 - **Retos:** «Marcar como cumplido» lanza estrellitas.
 - **Carta a mano:** al tocarla se ve en grande, y «Descargar la carta» la guarda.
-- **Postal PNG** descargable el 24.
+- **Postal para compartir** (1080×1920) el 24.
 
 ---
 
@@ -419,6 +421,8 @@ carga de la página
 | `musicaFondoDesde` | Segundo en el que empieza la música de fondo | `0` o `30` (para saltar la intro) |
 | `tema` | `'auto'`: de día de 7:00 a 18:30 y de noche el resto. `'dia'` o `'noche'` lo dejan fijo. Con `videoCasa` siempre es de noche | `'auto'` |
 | `videoInicio` | Video de fondo de la pantalla de inicio (`''` = sin video). Su portada es el `.jpg` con el mismo nombre | `'media/fondo-inicio.mp4'` |
+| `fotoPostal` | Foto que sale en la postal del día 24 (`''` = sin foto) | `'media/foto-favorita.webp'` |
+| `marcaPostal` | Firma pequeña al pie de la postal, por ejemplo tu marca | `''` |
 | `videoCasa` | Video de fondo detrás de la casita (`''` = cielo dibujado, pueblito y día y noche) | `'media/fondo-casa.mp4'` |
 | `abrirTodo` | Vista previa: abre los 24 cajones sin importar la fecha y muestra la cinta «VISTA PREVIA». **Debe quedar en `false` al publicar** | `false` |
 | `modoPrueba` | Activa `?fecha=` y `?falla=1`. **Debe quedar en `false` al publicar** | `false` |
@@ -437,10 +441,12 @@ carga de la página
 | `foto` + `pie`, `fotos: []` | Polaroid o galería |
 | `cancion: { titulo, artista, audio, dedicatoria }` | Reproductor propio con un MP3. Sin MP3, usa `enlace` de Spotify o YouTube |
 | `audio`, `video` + `formatoVideo` | Nota de voz y video (`'horizontal'` o `'vertical'`) |
+| `cine: { video, portada, antetitulo, momentos: [{ en, texto }], final }` | Diseño «Mi día favorito»: video cuadrado **sin sonido** (la música de fondo sigue), una frase en el segundo `en` de cada momento y una pantalla final |
+| `portada: { titulo }` | Texto de la portada del disco en la playlist (por defecto, «Nuestra Navidad») |
 | `lugar: { nombre, detalle, cuando, plan: [], mapa }` | Tarjeta con dónde, cuándo y qué van a hacer, más el botón «Cómo llegar» |
 | `manuscrita: { imagen, descarga }` | Foto o escaneo de una carta a mano, con botón para descargarla (`descarga` es el nombre del archivo que se guarda) |
-| `spotify` | Enlace de la playlist: muestra el botón «Guardar en Spotify» |
-| `lista` | Lista con corazones. En la playlist, cada canción se escribe «Título — Artista» |
+| `spotify` | Enlace de la playlist: botón de reproducir y «Guardar en Spotify» |
+| `lista` | Lista con corazones. En la playlist, cada canción se escribe «Título — Artista» y al tocarla se busca en Spotify |
 | `pasos`, `ingredientes`, `preguntas` | Retos, recetas y preguntas |
 | `posdata`, `pista`, `archivo: { url, texto }`, `postal`, `firma` | Extras de la carta |
 
@@ -481,7 +487,7 @@ Luego:
 3. **Fechas:** pon `abrirTodo: false` y `modoPrueba: true`. Aparecen la cinta «MODO PRUEBA», la fuente de la hora y avisos de los medios que falten. Luego abre:
    - `http://localhost:5520/?fecha=2026-11-30T23:59`: espera un minuto y verás abrirse la noche 1 en vivo.
    - `…/?fecha=2026-12-10T21:00`: noches 1–10 abiertas y la 10 marcada como «HOY».
-   - `…/?fecha=2026-12-24T21:00`: gran final con luces, confeti, constelación y postal.
+   - `…/?fecha=2026-12-24T21:00`: gran final con luces, confeti, corazón de estrellas y postal.
    - `…/?falla=1`: simula que todas las APIs de hora fallan.
 4. Usa «Reiniciar progreso (prueba)» para empezar de cero.
 5. **Vuelve a poner `modoPrueba: false` y `abrirTodo: false`.** En producción esos parámetros se ignoran.
@@ -615,6 +621,7 @@ node src/renderizar-casa.mjs
 | Canción dedicada | `.mp3` de 128 kbps | Sí | La da quien regala; para demos públicas, [Pixabay Music](https://pixabay.com/music/) |
 | Melodía de fondo | `.mp3` | Ya incluida | «Noche de paz» (Gruber, 1818, dominio público) en cajita musical, generada con código: `media/melodia-diciembre.mp3` |
 | Videos de fondo | `.mp4` H.264 vertical (576 × 1024), sin audio, menos de 4 MB, con su portada `.jpg` | Opcional | Los de la demo vienen de TikTok (ver §4.6). Recórtales anuncios del final y hazlos repetir sin salto con ffmpeg |
+| Video «Mi día favorito» (noche 10) | `.mp4` H.264 cuadrado (720 × 720), sin audio, menos de 5 MB, con portada `.jpg` | Sí | Quien regala (en CapCut: formato 1:1 y sin sonido). El de la demo une clips de Mixkit (licencia libre) |
 | Videos (noches 15 y 24) | `.mp4` H.264 en 720p o YouTube no listado | Sí | Quien regala; edítalos con CapCut. Los de la demo son de Mixkit (licencia libre) |
 | Imagen para compartir (`og:image`) | JPG de 1200×630 | Muy recomendado | Canva o el prompt 1 de abajo |
 | Casita 3D (3 imágenes de noche y 3 de día) | Render propio hecho con código (`src/casa3d.js`) | Ya incluidas | — |
@@ -636,8 +643,7 @@ Añade `soft pale winter sky, gentle snowfall` para la versión de día o `deep 
 |---|---|---|---|
 | 1 | `og:image` / portada | Midjourney | `[estilo base], night version, snowy hills with pine silhouettes, house on the right, empty space on the left for a title --ar 40:21 --style raw --v 7` |
 | 2 | Set de iconos para tus redes | Midjourney | `sheet of 12 minimal gold line icons on cream background: envelope, ticket, gift box, music note, vinyl record, camera, play button, map pin, mug, star, fountain pen, sparkle, consistent thin stroke, centered grid --ar 3:2 --style raw --v 7` |
-| 3 | Fondo de la postal del día 24 | ChatGPT (generador de imágenes) | «Ilustración vertical de 1080×1350: cielo de medianoche con estrellas doradas y nieve suave, una casita de Adviento crema con luces en la parte inferior, espacio vacío amplio en el centro para colocar texto, colores azul marino #121A40, dorado #C9A262 y crema #F6EFE5, estilo elegante, sin texto.» |
-| 4 | Patrón sin costuras | Midjourney | `seamless pattern of tiny gold snowflakes, stars and string lights on cream #F6EFE5, subtle, low contrast, elegant --tile --v 7` |
+| 3 | Patrón sin costuras | Midjourney | `seamless pattern of tiny gold snowflakes, stars and string lights on cream #F6EFE5, subtle, low contrast, elegant --tile --v 7` |
 | 5 | Vale ilustrado | Ideogram (maneja bien el texto) | `A golden vintage ticket coupon that reads "VALE POR UNA TARDE DE CAFÉ Y POSTRE", cream and gold paper, hand-drawn coffee cup and slice of cake, small snowflake corners, flat illustration, centered, 1:1`. Desactiva *Magic Prompt* para que respete el texto |
 | 6 | Banner para tus redes | Ideogram | `Elegant promotional banner, cream advent house with 24 glowing drawers at night, headline text "24 noches contigo", subtitle "Calendario de Adviento para tu pareja", gold serif typography, minimal, 4:5` |
 | 7 | Portada de reel | Midjourney | `[estilo base], close-up of one drawer opening with golden light spilling out, shallow depth of field, cozy night --ar 9:16 --style raw --v 7` |
@@ -694,7 +700,8 @@ Añade `soft pale winter sky, gentle snowfall` para la versión de día o `deep 
 - [ ] Si cambiaste los videos de fondo, la paleta de noche (sección 13) combina con ellos.
 - [ ] «Descargar la carta» y «Guardar en Spotify» funcionan.
 - [ ] El recordatorio .ics se agrega en Google Calendar y en Calendario de iPhone.
-- [ ] La postal PNG se descarga en iPhone y Android.
+- [ ] En la noche 24, «Compartir mi regalo» abre el menú de compartir y «Descargar» guarda la postal, en iPhone y Android.
+- [ ] El video de la noche 10 se reproduce sin cortar la música y sus frases salen a tiempo.
 
 **Accesibilidad básica**
 - [ ] Todo se recorre solo con teclado (Tab, Enter, Esc) y el foco siempre se ve (dorado de día, cian de noche).
