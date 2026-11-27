@@ -30,7 +30,7 @@ Archivos del calendario: [index.html](index.html), con las librerías en `vendor
    - Música de fondo: «Noche de paz» en cajita musical (arreglo propio, dominio público), con controles.
    - Recordatorio diario (.ics).
    - Postal PNG el 24.
-9. **Lanzamiento:** se publica ya, con cuenta regresiva al 1 de diciembre. Ahora el archivo está en vista previa (`abrirTodo: true`): hay que ponerlo en `false` antes de mandarlo.
+9. **Lanzamiento:** se publica ya, con cuenta regresiva al 1 de diciembre. La página principal ya está bloqueada (`abrirTodo: false`): antes del 1 de diciembre muestra la cuenta regresiva. La demo `demo-desbloqueado.html` queda abierta para mostrarla.
 10. **Límite honesto:** es un prototipo front-end y el contenido viaja dentro del HTML. Para contenido sensible, en producción se sirve cada noche desde una función serverless (ver §4.6).
 
 ---
@@ -483,7 +483,7 @@ python -m http.server 5520
 
 Luego:
 
-1. **Vista previa** (como está ahora): con `abrirTodo: true` se ven los 24 cajones abiertos, con fecha simulada del 24 a las 21:00. El progreso de la vista previa se guarda aparte.
+1. **Vista previa** (así está la demo): con `abrirTodo: true` se ven los 24 cajones abiertos, con fecha simulada del 24 a las 21:00. El progreso de la vista previa se guarda aparte.
 2. **Día y noche:** abre `http://localhost:5520/?tema=dia` o `…/?tema=noche`. Sin parámetro, sigue la hora real.
 3. **Fechas:** pon `abrirTodo: false` y `modoPrueba: true`. Aparecen la cinta «MODO PRUEBA», la fuente de la hora y avisos de los medios que falten. Luego abre:
    - `http://localhost:5520/?fecha=2026-11-30T23:59`: espera un minuto y verás abrirse la noche 1 en vivo.
@@ -493,10 +493,10 @@ Luego:
 4. Usa «Reiniciar progreso (prueba)» para empezar de cero.
 5. **Vuelve a poner `modoPrueba: false` y `abrirTodo: false`.** En producción esos parámetros se ignoran.
 
-Para regenerar `demo-desbloqueado.html` después de cambiar `index.html`:
+Para regenerar `demo-desbloqueado.html` (siempre desbloqueada) después de cambiar `index.html`:
 
 ```powershell
-(Get-Content index.html -Raw -Encoding utf8).Replace("idCalendario: 'sofia-diego-2026'", "idCalendario: 'demo-desbloqueado'") | Set-Content demo-desbloqueado.html -Encoding utf8 -NoNewline
+(Get-Content index.html -Raw -Encoding utf8).Replace("idCalendario: 'sofia-diego-2026'", "idCalendario: 'demo-desbloqueado'").Replace('abrirTodo: false,', 'abrirTodo: true, ') | Set-Content demo-desbloqueado.html -Encoding utf8 -NoNewline
 ```
 
 ### 4.6 Seguridad: limitaciones del prototipo y cómo se mitiga en producción

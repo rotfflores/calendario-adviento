@@ -178,7 +178,7 @@ a { color: inherit; }
 
 /* Estados */
 .cajon[data-estado="bloqueada"] { cursor: default; }
-.cajon[data-estado="bloqueada"] .cajon__frente { filter: saturate(.82) brightness(.85); }
+.cajon[data-estado="bloqueada"] .cajon__frente { filter: brightness(.97); } /* cerrado pero luminoso: así se ve antes del 1 de diciembre */
 .cajon[data-estado="bloqueada"] .cajon__muesca { scale: .75; }
 .cajon[data-estado="disponible"]:not(.es-visitada) .cajon__frente { box-shadow: 0 0 0 1px rgba(255,218,150,.55), 0 0 14px 1px rgba(255,188,96,.5); }
 .cajon.es-hoy:not(.es-visitada) .cajon__frente { animation: brillo-hoy 2.4s ease-in-out infinite; }
@@ -987,7 +987,7 @@ const CONFIG = {
   videoCasa: 'media/fondo-casa.mp4',     // video de fondo detrás de la casita ('' = cielo dibujado con día y noche)
   fotoPostal: 'media/foto-favorita.webp', // foto que sale en la postal del día 24 ('' = sin foto)
   marcaPostal: '',                        // firma pequeña al pie de la postal, por ejemplo tu marca ('' = nada)
-  abrirTodo: true,               // ⚠️ VISTA PREVIA: true abre los 24 cajones sin importar la fecha. Pon false para bloquear por fecha.
+  abrirTodo: false,               // true = VISTA PREVIA (abre los 24 cajones sin importar la fecha). Pon false para bloquear por fecha.
   modoPrueba: false              // true SOLO para probar: activa ?fecha=2026-12-10T21:00 y ?falla=1
 };
 
