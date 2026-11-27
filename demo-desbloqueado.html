@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>24 noches contigo · Calendario de Adviento</title>
 <meta name="description" content="Una casita con 24 cajones: uno cada noche hasta Nochebuena.">
-<meta name="theme-color" content="#E6EEF2">
+<meta name="theme-color" content="#08205A">
 <script>/* Día o noche desde antes de pintar la página (después se confirma con la hora verificada) */
 (function () { try { var r = document.documentElement, q = new URLSearchParams(location.search).get('tema'), d = new Date(), h = d.getHours() + d.getMinutes() / 60; r.className += ' sin-transicion'; r.setAttribute('data-tema', q === 'dia' || q === 'noche' ? q : (h >= 7 && h < 18.5 ? 'dia' : 'noche')); } catch (e) {} })();</script>
 <meta name="robots" content="noindex, nofollow">
@@ -52,7 +52,7 @@
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; color-scheme: light; }
 body {
-  margin: 0; min-height: 100vh; overflow-x: hidden; font-family: var(--f-ui); line-height: 1.55; color: var(--texto);
+  position: relative; margin: 0; min-height: 100vh; overflow-x: hidden; font-family: var(--f-ui); line-height: 1.55; color: var(--texto);
   background: #E9EEF1; /* el cielo de día o de noche está en .cielo */
 }
 body::after { content: ''; position: fixed; inset: 0; z-index: 40; pointer-events: none; background-image: var(--ruido); opacity: .05; mix-blend-mode: multiply; }
@@ -384,7 +384,12 @@ html[data-tema="noche"] {
   --glow-cajon: 0 0 14px rgba(255,186,96,.8);
   --glow-cajon-fuerte: 0 0 0 1px rgba(255,214,150,.75), 0 0 26px rgba(255,190,100,.95);
 }
-.cielo { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.cielo { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; overflow: clip; }
+.cielo__vista { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+@supports (-webkit-touch-callout: none) { /* iPhone y iPad: el fondo sigue por detrás de la barra de estado y de la barra de direcciones */
+  .cielo__vista { top: -90px; height: calc(100vh + 180px); height: calc(100lvh + 180px); }
+  .cielo__sol, .cielo__luna { margin-top: 90px; }
+}
 .cielo__capa { position: absolute; inset: 0; transition: opacity 2.4s ease; }
 .cielo__dia { background: radial-gradient(900px 620px at 84% 4%, rgba(255,246,222,.95), rgba(255,246,222,0) 62%), linear-gradient(180deg, #C6DAE9 0%, #DDE8F0 34%, #EFEFEB 66%, #F3ECE2 100%); }
 .cielo__noche { opacity: 0; background: radial-gradient(760px 560px at 12% 6%, rgba(126,144,214,.3), rgba(126,144,214,0) 62%), linear-gradient(180deg, #070C24 0%, #121A40 34%, #262B55 68%, #3A3158 100%); }
@@ -555,6 +560,11 @@ html[data-tema="noche"] {
   --papel: #F7F9FF; --papel-2: #E3EBFB; --tinta: #18204A; --tinta-suave: #56618F; --tinta-roja: #B4306F;
 }
 html[data-tema="noche"] :focus-visible { outline-color: #8FD8FF; }
+/* Color base: lo usa Safari en la barra de estado, la barra de direcciones y al rebotar */
+html[data-tema="noche"], html[data-tema="noche"] body, html.con-video, html.con-video body { background-color: #08205A; }
+/* Mientras está la pantalla de inicio, lo de atrás no se asoma */
+html.con-portal, html.con-portal body { background-color: #19194A; }
+html.con-portal .cielo, html.con-portal .escena, html.con-portal .pie, html.con-portal .adornos, html.con-portal #nieve, html.con-portal #polvo { visibility: hidden; }
 
 /* Portada: blanco nieve, «contigo» en neón rosa con dorado, tarjetas de cristal */
 html[data-tema="noche"] .eyebrow { color: #9FD8FF; }
@@ -571,7 +581,7 @@ html[data-tema="noche"] .portal.portal--video .portal__titulo em { color: #FF9AD
 html[data-tema="noche"] .etiqueta { filter: drop-shadow(0 0 14px rgba(255,111,199,.42)) drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
 html[data-tema="noche"] .etiqueta::before { filter: brightness(2.3) saturate(.35); }
 html[data-tema="noche"] .etiqueta:focus-visible .etiqueta__papel { box-shadow: inset 0 0 0 2px #8FD8FF, inset 0 0 18px rgba(143,216,255,.35); }
-html[data-tema="noche"] .etiqueta__papel { color: #F6F8FF; background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(143,216,255,.1) 58%, rgba(255,143,208,.16)); box-shadow: inset 0 0 0 1.5px rgba(255,190,230,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+html[data-tema="noche"] .etiqueta__papel { color: #F6F8FF; background: linear-gradient(135deg, rgba(14,24,86,.84), rgba(32,36,114,.76) 55%, rgba(128,40,118,.7)); box-shadow: inset 0 0 0 1.5px rgba(255,190,230,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 html[data-tema="noche"] .etiqueta__papel b { color: #FFD98F; }
 html[data-tema="noche"] .btn--papel, html[data-tema="noche"] .btn--linea { background: linear-gradient(180deg, #F2F6FF, #D6E0FA); color: #1D2550; box-shadow: inset 0 0 0 1px rgba(47,91,211,.3); }
 html[data-tema="noche"] .btn--tinta { background: linear-gradient(180deg, #3B4BAE, #1C2468); color: #F4F7FF; box-shadow: inset 0 0 0 1px rgba(143,216,255,.28); }
@@ -628,12 +638,14 @@ html[data-tema="noche"] .lacre__mitad { background: radial-gradient(circle at 34
 <body>
 <a class="saltar" href="#casa">Saltar a los cajones</a>
 <div class="cielo" aria-hidden="true">
-  <video class="fondo-video" id="video-casa" muted loop playsinline preload="auto"></video>
-  <div class="fondo-velo"></div>
-  <div class="cielo__capa cielo__dia"></div>
-  <div class="cielo__capa cielo__noche"></div>
-  <div class="cielo__sol"></div>
-  <div class="cielo__luna"></div>
+  <div class="cielo__vista">
+    <video class="fondo-video" id="video-casa" muted loop playsinline preload="auto"></video>
+    <div class="fondo-velo"></div>
+    <div class="cielo__capa cielo__dia"></div>
+    <div class="cielo__capa cielo__noche"></div>
+    <div class="cielo__sol"></div>
+    <div class="cielo__luna"></div>
+  </div>
 </div>
 <canvas id="polvo" aria-hidden="true"></canvas>
 <canvas id="nieve" aria-hidden="true"></canvas>
@@ -2048,10 +2060,10 @@ function temaActual() {
 }
 function aplicarTema() {
   const t = temaActual(), raiz = document.documentElement;
+  $('meta[name="theme-color"]')?.setAttribute('content', t === 'noche' ? '#08205A' : '#E6EEF2');
   if (raiz.dataset.tema === t) return;
   raiz.dataset.tema = t;
   pintarCasa();
-  $('meta[name="theme-color"]')?.setAttribute('content', t === 'noche' ? '#141B3D' : '#E6EEF2');
   cielo?.repintar();
 }
 
@@ -2129,7 +2141,9 @@ function mostrarPortal() { // pantalla de inicio: un toque enciende la música y
   const portal = $('#portal'), boton = $('#portal-entrar');
   $('#portal-para').textContent = `Para ${CONFIG.para}`;
   portal.hidden = false;
+  document.documentElement.classList.add('con-portal');
   boton.addEventListener('click', () => {
+    document.documentElement.classList.remove('con-portal');
     musicaFondo.intentar().then(pintarBotonesSonido);
     sonido.iniciar();
     videosFondo.entrar();
