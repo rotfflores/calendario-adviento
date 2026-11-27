@@ -1,0 +1,4 @@
+GSAP 
+Licencia estandar sin costo de GreenSock/Webflow: https://gsap.com/standard-license
+Uso comercial permitido (incluye plugins SplitText, DrawSVG, MotionPath, CustomEase, Physics2D).
+Archivos copiados sin modificar desde el paquete npm gsap@3.15.1.

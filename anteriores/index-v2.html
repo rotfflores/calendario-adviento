@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>24 noches contigo · Calendario de Adviento</title>
+<meta name="description" content="Una casa con 24 ventanas: toca una cada noche hasta Nochebuena.">
+<meta name="theme-color" content="#050918">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="24 noches contigo ✨">
+<meta property="og:description" content="Una casa con 24 ventanas. Toca una cada noche hasta Nochebuena.">
+<meta property="og:type" content="website">
+<!-- <meta property="og:image" content="https://TU-DOMINIO.com/calendario/compartir.jpg"> -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🏠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Gloock&family=Outfit:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   1) TEMA — colores y tipografías (cambia aquí, no en la lógica)
+   ========================================================================== */
+:root {
+  --cielo-1: #050918; --cielo-2: #0C1536; --cielo-3: #1B2456; --cielo-4: #3A2358;
+  --luna: #FFF1CF;
+  --muro: #5C2F4C; --muro-claro: #7A4466; --muro-oscuro: #3B1C32; --hueco: #6E3B5B;
+  --cantera: #BFAA90; --cantera-clara: #D9C7AC; --cantera-oscura: #8A766A;
+  --postigo: #1F5A57; --postigo-oscuro: #123837;
+  --madera: #6A3B22; --madera-oscura: #3E2214; --hierro: #1F1C26;
+  --luz-1: #FFF0C2; --luz-2: #FFC765; --luz-3: #F08A2E; --luz-4: #7E3013;
+  --talavera: #F7F2E8; --cobalto: #1D4FA6; --ocre: #E3A93A;
+  --nochebuena: #D72A3F; --hoja: #1F5C3C;
+  --oro: #F2C14E; --oro-claro: #F8DA8E;
+  --crema: #FAF3E3; --texto-suave: #C9D2EA; --rosa: #EE7A95;
+  --papel: #FBF6EC; --papel-2: #F1E4CC; --tinta: #2B2230; --tinta-suave: #62566B; --tinta-roja: #A3182D;
+  --f-display: 'Gloock', 'Times New Roman', serif;
+  --f-script: 'Parisienne', 'Segoe Script', cursive;
+  --f-carta: 'Cormorant Garamond', Georgia, serif;
+  --f-ui: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gutter: 16px;
+  --ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   2) BASE
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: hidden; font-family: var(--f-ui); line-height: 1.55; color: var(--crema);
+  background: linear-gradient(180deg, var(--cielo-1) 0%, var(--cielo-2) 34%, var(--cielo-3) 72%, var(--cielo-4) 100%);
+  background-attachment: fixed;
+}
+body::after { content: ''; position: fixed; inset: 0; z-index: 40; pointer-events: none; background-image: var(--ruido); opacity: .07; mix-blend-mode: overlay; }
+body.modal-abierto { overflow: hidden; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; border-radius: 8px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.saltar { position: absolute; left: var(--gutter); top: -80px; z-index: 60; padding: .6rem 1rem; border-radius: 10px; background: var(--oro); color: var(--cielo-1); font-weight: 700; text-decoration: none; }
+.saltar:focus { top: var(--gutter); }
+#cielo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; padding: .55rem 1.2rem; border-radius: 999px; border: 1px solid transparent; font: 600 .95rem/1.2 var(--f-ui); cursor: pointer; text-decoration: none; transition: transform .15s, background-color .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn--oro { background: linear-gradient(180deg, var(--oro-claro), var(--oro)); color: #2A1A08; box-shadow: 0 6px 20px rgba(242,193,78,.3); }
+.btn--linea { background: rgba(8,14,38,.4); border-color: rgba(242,193,78,.5); color: var(--oro-claro); }
+.btn--linea:hover { background: rgba(242,193,78,.12); }
+.btn--tinta { background: var(--tinta); color: var(--papel); box-shadow: 0 6px 16px rgba(43,34,48,.25); }
+.btn--papel { background: transparent; border-color: rgba(43,34,48,.3); color: var(--tinta); }
+.btn--papel:hover { background: rgba(43,34,48,.06); }
+.btn--chico { min-height: 40px; padding: .4rem 1rem; font-size: .88rem; }
+.btn[disabled] { opacity: .4; cursor: not-allowed; transform: none; }
+
+/* ==========================================================================
+   3) CIELO: portada, luna y constelación
+   ========================================================================== */
+.escena { position: relative; z-index: 1; padding: clamp(22px, 4vw, 44px) var(--gutter) 0; }
+.cielo-sup { max-width: 1180px; margin: 0 auto; display: grid; gap: 6px 24px; align-items: center; grid-template-areas: "portada" "astros"; }
+@media (min-width: 1000px) { .cielo-sup { grid-template-columns: 1fr minmax(0, 1.7fr) 1fr; grid-template-areas: "luna portada constelacion"; } }
+.portada { grid-area: portada; text-align: center; }
+.eyebrow { margin: 0 0 .8rem; font: 600 .72rem/1 var(--f-ui); letter-spacing: .34em; text-transform: uppercase; color: var(--oro-claro); }
+.titulo { margin: 0; font: 400 clamp(2.9rem, 9vw, 5.6rem)/.95 var(--f-display); letter-spacing: -.01em; color: var(--crema); text-shadow: 0 4px 30px rgba(0,0,0,.45); perspective: 600px; }
+.titulo em { display: block; margin-top: -.02em; padding: 0 .12em .14em; font: 400 1.18em/1 var(--f-script); font-style: normal; background: linear-gradient(180deg, #FFF3CF 0%, var(--oro) 55%, #CC8526 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 22px rgba(242,193,78,.35)); }
+.dedicatoria { margin: .2rem 0 0; font: 400 clamp(1.5rem, 4.4vw, 2.15rem)/1.2 var(--f-script); color: var(--rosa); }
+.intro { max-width: 34rem; margin: .6rem auto 0; color: var(--texto-suave); font-size: .98rem; }
+.estado { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 1.1rem; padding: 12px 18px; border-radius: 22px; background: rgba(10,17,46,.55); border: 1px solid rgba(242,193,78,.25); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 12px 34px rgba(0,0,0,.3); }
+.estado__fecha { margin: 0; display: flex; align-items: center; gap: .55rem; font-weight: 500; font-size: .92rem; }
+.punto { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--texto-suave); animation: pulso 1.4s ease-in-out infinite; }
+.estado[data-modo="ok"] .punto { background: #73D9A6; animation: none; box-shadow: 0 0 10px rgba(115,217,166,.8); }
+.estado[data-modo="error"] .punto, .estado[data-modo="offline"] .punto { background: var(--rosa); animation: none; }
+.estado__cuenta { margin: 0; color: var(--texto-suave); font-size: .9rem; }
+.estado__cuenta:empty { display: none; }
+.estado__cuenta strong { font: 400 1.3rem/1 var(--f-display); color: var(--oro); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.estado__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; }
+.estado__acciones:not(:has(:not([hidden]))) { display: none; }
+@keyframes pulso { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .3; transform: scale(.75); } }
+
+.astros { grid-area: astros; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+@media (min-width: 1000px) { .astros { display: contents; } }
+.luna-caja { grid-area: luna; display: grid; place-items: center; padding-left: 6%; }
+.luna { position: relative; width: clamp(60px, 11vw, 124px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #FFFDF5 0%, var(--luna) 46%, #E5D2A6 100%); box-shadow: 0 0 40px 8px rgba(255,236,190,.22), 0 0 140px 50px rgba(255,236,190,.08); }
+.luna::before, .luna::after { content: ''; position: absolute; border-radius: 50%; background: rgba(190,165,120,.28); }
+.luna::before { width: 22%; height: 22%; left: 52%; top: 30%; }
+.luna::after { width: 14%; height: 14%; left: 30%; top: 60%; box-shadow: 34px -6px 0 -2px rgba(190,165,120,.22); }
+.constelacion { grid-area: constelacion; margin: 0; width: clamp(150px, 40vw, 290px); text-align: center; }
+.constelacion svg { display: block; width: 100%; height: auto; overflow: visible; }
+.constelacion figcaption { margin-top: .1rem; font-size: .8rem; color: var(--texto-suave); }
+.constelacion figcaption strong { color: var(--oro); font-weight: 600; }
+.c-estrella { fill: rgba(201,210,234,.32); transition: fill .8s; cursor: default; }
+.c-estrella.encendida { fill: var(--oro); filter: url(#brillo); cursor: pointer; }
+.c-estrella.disponible:not(.encendida) { fill: rgba(248,218,142,.6); animation: titilar 2.4s ease-in-out infinite; }
+.c-linea { stroke: rgba(242,193,78,.7); stroke-width: 1.1; stroke-linecap: round; fill: none; }
+.c-contorno { stroke: rgba(242,193,78,.4); stroke-width: 1; fill: none; }
+@keyframes titilar { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ==========================================================================
+   4) LA CASA: horizonte, remate, muro, papel picado, gato, piñata y calle
+   ========================================================================== */
+.casa { position: relative; width: min(100%, 880px); margin: clamp(14px, 3vw, 34px) auto 0; }
+.horizonte { position: absolute; z-index: -1; left: 50%; width: 100vw; margin-left: -50vw; top: 2%; height: clamp(150px, 24vw, 290px); pointer-events: none; }
+.horizonte svg { display: block; width: 100%; height: 100%; }
+.cable { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.casa__remate { position: relative; z-index: 1; width: clamp(190px, 46%, 400px); aspect-ratio: 400 / 190; margin: 0 auto -1px; }
+.casa__remate > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.remate__oculo { position: absolute; left: 50%; top: 62%; width: 27%; transform: translate(-50%, -50%); z-index: 2; }
+.foco { cursor: pointer; transition: opacity .3s; }
+.casa__muro { position: relative; padding: clamp(78px, 11vw, 104px) clamp(14px, 4.5%, 44px) 0; background: radial-gradient(130% 55% at 50% 0%, rgba(255,255,255,.08), transparent 60%), linear-gradient(180deg, var(--muro-claro) 0%, var(--muro) 32%, var(--muro-oscuro) 100%); box-shadow: inset 0 -50px 70px rgba(0,0,0,.28), 0 40px 80px rgba(0,0,0,.4); }
+.casa__muro::before { content: ''; position: absolute; inset: 0; background-image: var(--ruido); opacity: .22; mix-blend-mode: soft-light; pointer-events: none; }
+.casa__cornisa { position: absolute; z-index: 2; left: -2.5%; right: -2.5%; top: -8px; height: 18px; border-radius: 3px; background: linear-gradient(180deg, var(--cantera-clara) 0 40%, var(--cantera) 40% 70%, var(--cantera-oscura) 70%); box-shadow: 0 8px 14px rgba(0,0,0,.4); }
+.pilastra { position: absolute; top: 10px; bottom: 0; width: clamp(8px, 2.2%, 20px); background: linear-gradient(90deg, rgba(217,199,172,.28), rgba(138,118,106,.22)); }
+.pilastra--izq { left: 0; } .pilastra--der { right: 0; }
+.zocalo { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(14px, 3vw, 26px); background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.35)); pointer-events: none; }
+.papel { position: absolute; left: 4%; right: 4%; top: clamp(22px, 3.4vw, 30px); display: flex; justify-content: space-between; pointer-events: none; z-index: 1; }
+.papel::before { content: ''; position: absolute; left: -2%; right: -2%; top: 0; height: 1.5px; background: rgba(250,243,227,.45); }
+.banderita { position: relative; width: clamp(20px, 7.4%, 48px); aspect-ratio: .8; transform-origin: 50% 0; opacity: .94;
+  clip-path: polygon(0 0,100% 0,100% 84%,92% 100%,83% 84%,75% 100%,67% 84%,58% 100%,50% 84%,42% 100%,33% 84%,25% 100%,17% 84%,8% 100%,0 84%);
+  background:
+    radial-gradient(circle at 50% 42%, var(--hueco) 0 12%, transparent 13%),
+    radial-gradient(circle at 50% 42%, transparent 0 21%, var(--hueco) 22% 25%, transparent 26%),
+    radial-gradient(circle at 21% 17%, var(--hueco) 0 6%, transparent 7%), radial-gradient(circle at 79% 17%, var(--hueco) 0 6%, transparent 7%),
+    radial-gradient(circle at 21% 70%, var(--hueco) 0 6%, transparent 7%), radial-gradient(circle at 79% 70%, var(--hueco) 0 6%, transparent 7%),
+    linear-gradient(180deg, rgba(255,255,255,.14), rgba(0,0,0,.14)), var(--c); }
+.gato { position: absolute; z-index: 3; right: 7%; bottom: calc(100% + 6px); width: clamp(34px, 6.5%, 56px); padding: 0; border: 0; background: none; cursor: pointer; }
+.gato svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pinata { position: absolute; z-index: 3; left: 0; top: 0; width: clamp(48px, 9%, 84px); padding: 0; border: 0; background: none; cursor: pointer; }
+.pinata svg { display: block; width: 100%; height: auto; overflow: visible; }
+.casa__banqueta { position: relative; height: clamp(48px, 7vw, 74px); margin: 0 -5%; border-radius: 0 0 14px 14px; background: linear-gradient(180deg, #2C2240, #17122A); box-shadow: inset 0 8px 12px rgba(0,0,0,.45); }
+.casa__banqueta::before { content: ''; position: absolute; inset: 0; opacity: .35; border-radius: inherit; background: radial-gradient(circle at 30% 40%, rgba(255,255,255,.18) 0 2px, transparent 3px) 0 0 / 22px 14px, radial-gradient(circle at 70% 80%, rgba(255,255,255,.12) 0 2px, transparent 3px) 0 0 / 26px 16px; }
+.farolito { position: absolute; bottom: 34%; width: clamp(12px, 2.2vw, 20px); aspect-ratio: .78; transform: translateX(-50%); clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, #FBE8BE, #EEB866 70%, #D9913F); box-shadow: 0 0 0 1px rgba(0,0,0,.1); animation: flama 2.2s ease-in-out infinite; }
+.farolito::after { content: ''; position: absolute; left: 50%; top: 40%; width: 360%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,190,90,.45), transparent); z-index: -1; }
+.maceta-grande { position: absolute; bottom: 30%; width: clamp(30px, 5vw, 50px); transform: translateX(-50%); }
+.maceta-grande svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes flama { 0%, 100% { filter: brightness(1); } 40% { filter: brightness(1.18); } 60% { filter: brightness(.9); } }
+
+/* Pie de página */
+.pie { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 26px var(--gutter) calc(40px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; color: var(--texto-suave); font-size: .86rem; text-align: center; }
+.pie__firma { width: 100%; font: 400 1.45rem/1.2 var(--f-script); color: var(--rosa); }
+.toast { position: fixed; z-index: 70; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); max-width: min(92vw, 460px); padding: 12px 18px; border-radius: 16px; background: rgba(12,18,44,.92); border: 1px solid rgba(242,193,78,.4); color: var(--crema); font-weight: 500; text-align: center; box-shadow: 0 16px 44px rgba(0,0,0,.5); opacity: 0; transform: translate(-50%, 20px); transition: opacity .3s, transform .3s; pointer-events: none; }
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+.cinta-prueba { position: fixed; z-index: 80; top: 16px; right: -46px; padding: 4px 52px; transform: rotate(45deg); background: var(--rosa); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .12em; pointer-events: none; }
+.fugaz { position: fixed; z-index: 2; left: 0; top: 0; width: 140px; height: 30px; padding: 14px 0; border: 0; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,250,230,.95)) content-box; border-radius: 3px; cursor: pointer; }
+.burbuja { position: absolute; z-index: 20; left: 50%; bottom: calc(100% + 6px); padding: .3rem .7rem; border-radius: 14px; background: var(--crema); color: var(--tinta); font: 600 .8rem/1.15 var(--f-ui); white-space: nowrap; box-shadow: 0 8px 18px rgba(0,0,0,.4); pointer-events: none; transform: translateX(-50%); }
+.burbuja::after { content: ''; position: absolute; left: 50%; top: 100%; border: 6px solid transparent; border-top-color: var(--crema); transform: translateX(-50%); }
+.inundacion { position: fixed; z-index: 50; left: 0; top: 0; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, rgba(255,246,214,.98), rgba(255,199,101,.75) 35%, rgba(240,138,46,.25) 60%, transparent 72%); }
+/* ==========================================================================
+   5) VENTANAS, ÓCULO Y PORTÓN
+   Móvil: 4 columnas · desde 700px: 6. Los números van salteados (ORDEN en la lógica).
+   ========================================================================== */
+.ventanas { position: relative; z-index: 2; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(12px, 3.4vw, 28px); row-gap: clamp(18px, 3.8vw, 34px); }
+@media (min-width: 700px) { .ventanas { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.v-celda { grid-row: var(--fm); grid-column: var(--cm); align-self: start; min-width: 0; container-type: inline-size; }
+@media (min-width: 700px) { .v-celda { grid-row: var(--fd); grid-column: var(--cd); } }
+.v-celda--puerta { align-self: end; }
+.v-celda--activa { z-index: 6; }
+
+.ventana { --tabla: max(4px, 5.2cqi); --rendija: #0D2726; position: relative; display: block; width: 100%; aspect-ratio: 3 / 4.6; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ventana[data-estado="disponible"] { --rendija: var(--luz-2); }
+.v-marco { position: absolute; left: 0; right: 0; top: 8%; height: 76%; border-radius: 50% 50% 4px 4px / 43% 43% 4px 4px; background: linear-gradient(180deg, var(--cantera-clara), var(--cantera) 45%, var(--cantera-oscura)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.2), inset 0 -8px 12px rgba(0,0,0,.18), 0 8px 14px rgba(0,0,0,.35); }
+.v-vano { position: absolute; inset: 8% 10% 6%; border-radius: 50% 50% 2px 2px / 40% 40% 2px 2px; perspective: 420px; }
+.v-resplandor { position: absolute; inset: -20%; z-index: -1; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, rgba(255,196,100,.62), rgba(255,160,60,0)); }
+.ventana[data-estado="disponible"] .v-resplandor { opacity: .5; }
+.ventana.es-hoy:not(.es-visitada) .v-resplandor { animation: latido 2.4s ease-in-out infinite; }
+@keyframes latido { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+.v-interior { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: radial-gradient(120% 90% at 50% 78%, #222D5A, #10173A 60%, #090D24); box-shadow: inset 0 0 0 2px rgba(0,0,0,.4), inset 0 8px 14px rgba(0,0,0,.55); }
+.ventana[data-estado="disponible"] .v-interior { background: radial-gradient(110% 85% at 50% 74%, var(--luz-1) 0%, var(--luz-2) 30%, var(--luz-3) 62%, var(--luz-4) 100%); }
+.v-cortina { position: absolute; top: -2%; bottom: 0; width: 24%; opacity: 0; background: linear-gradient(90deg, #5E1120, #9C2236 55%, #6E1424); transition: opacity .4s; }
+.v-cortina--izq { left: 0; border-bottom-right-radius: 100% 40%; }
+.v-cortina--der { right: 0; border-bottom-left-radius: 100% 40%; }
+.ventana[data-estado="disponible"] .v-cortina { opacity: .9; }
+.v-icono { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); font-size: clamp(.95rem, 30cqi, 2.6rem); line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+
+.v-hoja { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+.v-hoja--izq { left: 0; transform-origin: 0 50%; border-radius: 100% 0 0 0 / 40% 0 0 0; }
+.v-hoja--der { right: 0; transform-origin: 100% 50%; border-radius: 0 100% 0 0 / 0 40% 0 0; }
+.v-cara { position: absolute; inset: 0; border-radius: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: linear-gradient(90deg, rgba(255,255,255,.09), transparent 45%, rgba(0,0,0,.22)), repeating-linear-gradient(180deg, var(--postigo) 0 calc(var(--tabla) - 1.4px), var(--rendija) calc(var(--tabla) - 1.4px) var(--tabla));
+  box-shadow: inset 0 0 0 2px var(--postigo-oscuro), inset 0 0 0 3.5px rgba(255,255,255,.06); }
+.v-hoja--der .v-cara { background: linear-gradient(270deg, rgba(255,255,255,.09), transparent 45%, rgba(0,0,0,.22)), repeating-linear-gradient(180deg, var(--postigo) 0 calc(var(--tabla) - 1.4px), var(--rendija) calc(var(--tabla) - 1.4px) var(--tabla)); }
+.ventana[data-estado="disponible"] .v-cara { box-shadow: inset 0 0 0 2px var(--postigo-oscuro), inset 0 0 0 3.5px rgba(255,255,255,.06), 0 0 12px rgba(255,180,80,.35); }
+.v-hoja .v-cara--atras { transform: rotateY(180deg); background: repeating-linear-gradient(180deg, #1B4746 0 5px, #0F2E2D 5px 6px); box-shadow: inset 0 0 0 2px #0B2221; }
+.ventana.es-visitada .v-hoja--izq { transform: rotateY(-112deg); }
+.ventana.es-visitada .v-hoja--der { transform: rotateY(112deg); }
+@media (hover: hover) {
+  .ventana[data-estado="disponible"]:not(.es-visitada):hover .v-hoja--izq { transform: rotateY(-16deg); }
+  .ventana[data-estado="disponible"]:not(.es-visitada):hover .v-hoja--der { transform: rotateY(16deg); }
+}
+
+.v-repisa { position: absolute; left: -7%; right: -7%; top: 83%; height: 4.6%; border-radius: 3px; background: linear-gradient(180deg, var(--cantera-clara), var(--cantera-oscura)); box-shadow: 0 5px 8px rgba(0,0,0,.4); }
+.v-maceta { position: absolute; left: 6%; right: 6%; top: 87.4%; height: 9%; border-radius: 2px 2px 7px 7px; background: linear-gradient(180deg, #B4552F, #7A3317); box-shadow: inset 0 2px 0 rgba(255,255,255,.18), 0 4px 8px rgba(0,0,0,.35); }
+.v-maceta svg { position: absolute; left: -4%; width: 108%; bottom: 55%; height: auto; overflow: visible; }
+.v-balcon { position: absolute; left: -5%; right: -5%; top: 86.5%; height: 12%; border-top: 3px solid var(--hierro); border-bottom: 2px solid var(--hierro); background: repeating-linear-gradient(90deg, var(--hierro) 0 2px, transparent 2px 10%); }
+.v-azulejo { position: absolute; z-index: 4; left: 50%; top: 2.5%; width: max(24px, 31%); aspect-ratio: 1; transform: translateX(-50%); display: grid; place-items: center; border-radius: 3px; font: 400 clamp(.72rem, 15cqi, 1.18rem)/1 var(--f-display); color: var(--cobalto);
+  background: radial-gradient(circle at 0 0, var(--cobalto) 0 17%, transparent 18%), radial-gradient(circle at 100% 0, var(--cobalto) 0 17%, transparent 18%), radial-gradient(circle at 0 100%, var(--cobalto) 0 17%, transparent 18%), radial-gradient(circle at 100% 100%, var(--cobalto) 0 17%, transparent 18%), var(--talavera);
+  box-shadow: inset 0 0 0 2px var(--cobalto), inset 0 0 0 3.5px var(--talavera), inset 0 0 0 4.5px var(--ocre), 0 4px 8px rgba(0,0,0,.45); }
+.ventana[data-estado="bloqueada"] .v-azulejo { filter: brightness(.82); }
+.v-sello { position: absolute; z-index: 5; left: calc(50% + max(10px, 13%)); top: 0; width: max(15px, 14%); aspect-ratio: 1; display: none; place-items: center; border-radius: 50%; background: var(--nochebuena); color: #fff; font-size: clamp(.5rem, 8cqi, .72rem); line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+.es-visitada .v-sello { display: grid; }
+.v-hoy { position: absolute; z-index: 5; left: 50%; bottom: 0; transform: translateX(-50%); display: none; padding: .06rem .5rem; border-radius: 999px; background: var(--rosa); color: #fff; font: 700 clamp(.5rem, 9cqi, .7rem)/1.4 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+.es-hoy .v-hoy { display: block; }
+
+/* Óculo (noche 1): ventana redonda con postigo de rayos */
+.ventana--oculo { aspect-ratio: 1 / 1.12; }
+.ventana--oculo .v-marco { top: 10%; height: 89.3%; border-radius: 50%; }
+.ventana--oculo .v-vano { inset: 13%; border-radius: 50%; }
+.ventana--oculo .v-hoja--unica { left: 0; width: 100%; transform-origin: 0 50%; border-radius: 50%; }
+.ventana--oculo .v-cara { background: radial-gradient(circle, var(--postigo-oscuro) 0 17%, transparent 18%), repeating-conic-gradient(from 0deg, var(--postigo) 0 13deg, var(--rendija) 13deg 15deg); box-shadow: inset 0 0 0 3px var(--postigo-oscuro), inset 0 0 14px rgba(0,0,0,.35); }
+.ventana--oculo[data-estado="disponible"] .v-cara { box-shadow: inset 0 0 0 3px var(--postigo-oscuro), 0 0 16px rgba(255,180,80,.45); }
+.ventana--oculo .v-cortina { display: none; }
+.ventana--oculo .v-icono { bottom: 24%; }
+.ventana--oculo .v-azulejo { top: 0; width: max(24px, 27%); }
+.ventana--oculo.es-visitada .v-hoja--unica { transform: rotateY(-112deg); }
+@media (hover: hover) { .ventana--oculo[data-estado="disponible"]:not(.es-visitada):hover .v-hoja--unica { transform: rotateY(-18deg); } }
+
+/* Portón (noche 24): abre hacia adentro, con aldabas, corona y farol */
+.ventana--puerta { aspect-ratio: 2 / 2.5; }
+.ventana--puerta .v-marco { top: 7%; height: 93%; border-radius: 50% 50% 0 0 / 30% 30% 0 0; }
+.ventana--puerta .v-vano { inset: 7% 9% 0; border-radius: 50% 50% 0 0 / 29% 29% 0 0; perspective: 900px; }
+.ventana--puerta .v-hoja--izq { border-radius: 100% 0 0 0 / 29% 0 0 0; }
+.ventana--puerta .v-hoja--der { border-radius: 0 100% 0 0 / 0 29% 0 0; }
+.ventana--puerta .v-cara, .ventana--puerta .v-hoja--der .v-cara { background: radial-gradient(circle, #2A2522 0 1.4px, #9C8664 1.8px, transparent 2.4px) 50% 8% / 33% 14%, linear-gradient(90deg, rgba(255,255,255,.07), transparent 40%, rgba(0,0,0,.28)), repeating-linear-gradient(90deg, var(--madera) 0 23%, var(--madera-oscura) 23% 25%); box-shadow: inset 0 0 0 3px #2A170E, inset 0 0 0 6px rgba(255,255,255,.05); }
+.ventana--puerta .v-hoja .v-cara--atras { background: repeating-linear-gradient(90deg, #4E2A18 0 23%, #3A1F12 23% 25%); }
+.ventana--puerta .v-interior { background: radial-gradient(90% 70% at 50% 80%, #2A1D2C, #120B18); }
+.ventana--puerta[data-estado="disponible"] .v-interior { background: radial-gradient(90% 75% at 50% 70%, #FFF6DA 0%, var(--luz-1) 20%, var(--luz-2) 45%, var(--luz-3) 75%, var(--luz-4) 100%); }
+.ventana--puerta .v-cortina { display: none; }
+.ventana--puerta .v-icono { bottom: 30%; font-size: clamp(1.6rem, 17cqi, 3.4rem); }
+.ventana--puerta .v-resplandor { inset: -12% -8%; }
+.ventana--puerta.es-visitada .v-hoja--izq { transform: rotateY(100deg); }
+.ventana--puerta.es-visitada .v-hoja--der { transform: rotateY(-100deg); }
+@media (hover: hover) {
+  .ventana--puerta[data-estado="disponible"]:not(.es-visitada):hover .v-hoja--izq { transform: rotateY(9deg); }
+  .ventana--puerta[data-estado="disponible"]:not(.es-visitada):hover .v-hoja--der { transform: rotateY(-9deg); }
+}
+.ventana--puerta[data-estado="disponible"]:not(.es-visitada) .v-vano::after { content: ''; position: absolute; z-index: 3; left: calc(50% - 2px); top: 16%; bottom: 0; width: 4px; background: linear-gradient(180deg, transparent, var(--luz-2) 30%, var(--luz-1)); box-shadow: 0 0 16px 5px rgba(255,190,90,.55); pointer-events: none; }
+.v-aldaba { position: absolute; top: 50%; width: 24%; aspect-ratio: 1; border-radius: 50%; border: max(2px, 1.1cqi) solid #C9A24E; transform: translateZ(1px); transform-origin: 50% 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 3px 4px rgba(0,0,0,.5), inset 0 0 3px rgba(0,0,0,.5); }
+.v-hoja--izq .v-aldaba { right: 12%; } .v-hoja--der .v-aldaba { left: 12%; }
+.ventana--puerta .v-azulejo { left: auto; right: -2%; top: 44%; transform: none; width: max(26px, 15%); }
+.v-corona { position: absolute; z-index: 4; left: 50%; top: -3%; width: 30%; transform: translateX(-50%); pointer-events: none; }
+.v-corona svg, .v-farol svg { display: block; width: 100%; height: auto; overflow: visible; }
+.v-farol { position: absolute; z-index: 4; left: -9%; top: 26%; width: 10%; pointer-events: none; }
+.v-farol__luz { opacity: .25; transition: opacity .6s; }
+.ventana--puerta[data-estado="disponible"] .v-farol__luz { opacity: 1; animation: flama 1.8s ease-in-out infinite; }
+.v-escalon { position: absolute; left: -7%; right: -7%; bottom: -4%; height: 5%; border-radius: 3px; background: linear-gradient(180deg, var(--cantera-clara), var(--cantera-oscura)); box-shadow: 0 6px 10px rgba(0,0,0,.45); }
+.ventana--puerta .v-sello { left: auto; right: 1%; top: 40%; }
+.ventana--puerta .v-hoy { bottom: auto; top: 0; }
+
+/* ==========================================================================
+   6) SOBRE CON LACRE Y CARTA
+   ========================================================================== */
+.modal { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: clamp(14px, 3vw, 34px); border: 0; background: transparent; overflow-y: auto; overscroll-behavior: contain; color: var(--tinta); }
+.modal[open] { display: grid; place-items: center; }
+.modal::backdrop { background: radial-gradient(circle at 50% 40%, rgba(46,32,78,.62), rgba(3,6,18,.9)); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.confeti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; }
+.sobre { position: fixed; inset: 0; z-index: 6; margin: auto; width: min(86vw, 430px); height: calc(min(86vw, 430px) / 1.55); perspective: 1100px; cursor: pointer; }
+.sobre__fondo, .sobre__frente { position: absolute; inset: 0; border-radius: 10px; }
+.sobre__fondo { background: linear-gradient(180deg, #E7D6B8, #DCC6A2); box-shadow: 0 34px 70px rgba(0,0,0,.55); }
+.sobre__carta { position: absolute; left: 6%; right: 6%; top: 7%; height: 86%; border-radius: 4px; background: repeating-linear-gradient(180deg, transparent 0 18px, rgba(43,34,48,.06) 18px 19px), var(--papel); box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.sobre__frente { background: linear-gradient(165deg, #F7ECD8, #EADBBE); clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); }
+.sobre__para { position: absolute; z-index: 2; left: 0; right: 0; bottom: 5%; margin: 0; text-align: center; font: 400 clamp(1.3rem, 5vw, 1.9rem)/1 var(--f-script); color: rgba(43,34,48,.72); }
+.sobre__solapa { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 60%; transform-origin: 50% 0; background: linear-gradient(180deg, #F3E6CC, #E3CFAD); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.sobre--oro .sobre__fondo { background: linear-gradient(180deg, #E9C66E, #C99A3A); }
+.sobre--oro .sobre__frente { background: linear-gradient(165deg, #F6D98A, #DDB04F); }
+.sobre--oro .sobre__solapa { background: linear-gradient(180deg, #F8DF97, #D9A945); }
+.lacre { position: absolute; z-index: 5; left: 50%; top: 57%; width: clamp(60px, 19%, 84px); aspect-ratio: 1; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.lacre__mitad { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 47% 53% 50% 48% / 52% 46% 54% 48%; background: radial-gradient(circle at 34% 30%, #E04A60, #A3162A 46%, #640A18 100%); box-shadow: inset 0 0 0 5px rgba(0,0,0,.14), inset 0 0 0 9px rgba(255,255,255,.07), 0 5px 12px rgba(0,0,0,.45); font: 400 clamp(1.1rem, 4.4vw, 1.55rem)/1 var(--f-script); color: rgba(255,214,214,.85); text-shadow: 0 -1px 0 rgba(0,0,0,.45); }
+.lacre__mitad--a { clip-path: polygon(0 0, 54% 0, 46% 22%, 58% 41%, 44% 62%, 55% 80%, 48% 100%, 0 100%); }
+.lacre__mitad--b { clip-path: polygon(54% 0, 100% 0, 100% 100%, 48% 100%, 55% 80%, 44% 62%, 58% 41%, 46% 22%); }
+.sobre__pista { position: absolute; left: 0; right: 0; top: calc(100% + 20px); margin: 0; text-align: center; color: var(--crema); font: 500 .95rem/1.3 var(--f-ui); }
+
+.carta { position: relative; z-index: 4; width: min(100%, 640px); margin: auto; padding: clamp(26px, 5vw, 46px) clamp(20px, 5.5vw, 50px) clamp(24px, 4vw, 38px); border-radius: 6px; color: var(--tinta); background: radial-gradient(130% 80% at 50% 0%, #FFFDF8, var(--papel) 48%, var(--papel-2) 100%); box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 0 1px rgba(120,90,50,.15); transform-origin: 50% 60%; }
+.carta::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background-image: var(--ruido); opacity: .14; mix-blend-mode: multiply; pointer-events: none; }
+.carta::after { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(176,132,52,.35); border-radius: 3px; pointer-events: none; }
+.modal--final .carta { width: min(100%, 740px); }
+.modal--final .carta::after { inset: 8px; border: 2px solid rgba(206,152,40,.6); box-shadow: inset 0 0 0 4px rgba(255,255,255,.5), inset 0 0 0 5px rgba(206,152,40,.35); }
+.carta__cerrar { position: absolute; z-index: 2; top: 14px; right: 14px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(43,34,48,.18); background: rgba(255,255,255,.7); color: var(--tinta); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.carta__meta { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 52px 16px 0; font: 600 .74rem/1.2 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-suave); }
+.carta__num { width: 36px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 3px; font: 400 1.05rem/1 var(--f-display); letter-spacing: 0; color: var(--cobalto); background: var(--talavera); box-shadow: inset 0 0 0 2px var(--cobalto), inset 0 0 0 3.5px var(--talavera), inset 0 0 0 4.5px var(--ocre), 0 3px 6px rgba(43,34,48,.25); }
+.carta__tipo { color: var(--tinta-roja); }
+.carta__titulo { position: relative; margin: 0 0 1.1rem; font: 400 clamp(1.95rem, 6.4vw, 2.7rem)/1.06 var(--f-display); color: var(--tinta); }
+.carta__titulo:focus { outline: none; }
+.contenido { position: relative; font: 500 clamp(1.16rem, 3.7vw, 1.32rem)/1.55 var(--f-carta); color: #3B3141; }
+.contenido > * + * { margin-top: 1.15rem; }
+.texto p { margin: 0; }
+.texto p + p { margin-top: .8rem; }
+.texto.capitular p:first-child::first-letter { float: left; margin: .06em .1em 0 0; font: 400 2.7em/.85 var(--f-display); color: var(--tinta-roja); }
+.firma { margin: 0; text-align: right; font: 400 2.2rem/1 var(--f-script); color: var(--tinta-roja); }
+.subtitulo { margin: 0 0 .55rem; font: 600 .74rem/1 var(--f-ui); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-suave); }
+.polaroid { position: relative; max-width: 420px; margin: 0 auto; padding: 12px 12px 14px; background: #fff; box-shadow: 0 16px 34px rgba(43,34,48,.28); transform: rotate(-1.6deg); }
+.polaroid::before { content: ''; position: absolute; left: 50%; top: -12px; width: 96px; height: 26px; transform: translateX(-50%) rotate(2deg); background: rgba(238,122,149,.38); }
+.polaroid img { display: block; width: 100%; height: auto; }
+.polaroid figcaption { margin-top: 8px; text-align: center; font: 400 1.5rem/1.1 var(--f-script); color: var(--tinta); }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 6px solid #fff; box-shadow: 0 6px 14px rgba(43,34,48,.22); }
+.galeria img:nth-child(odd) { transform: rotate(-1.5deg); } .galeria img:nth-child(even) { transform: rotate(1.2deg); }
+.marco-video { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #000; box-shadow: 0 12px 26px rgba(43,34,48,.3); }
+.marco-video--vertical { aspect-ratio: 9 / 16; max-width: 340px; margin-inline: auto; }
+.marco-video iframe, .marco-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.contenido audio { display: block; width: 100%; }
+.marco-musica iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+.cancion { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(135deg, #2B2230, #1A1420); color: var(--crema); font-family: var(--f-ui); box-shadow: 0 12px 26px rgba(43,34,48,.35); }
+.cancion__disco { flex: none; width: 58px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--nochebuena) 0 15%, #111 16% 22%, transparent 23%), repeating-radial-gradient(circle, #232323 0 1px, #141414 1px 3px); box-shadow: 0 0 0 2px rgba(255,255,255,.08); animation: girar 4s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.cancion__datos { flex: 1; min-width: 0; font-size: .95rem; line-height: 1.3; }
+.cancion__datos strong { display: block; font-weight: 600; }
+.cancion__datos span { font-size: .85rem; color: var(--texto-suave); }
+.vale { position: relative; padding: 22px 26px; border-radius: 14px; background: linear-gradient(135deg, #FFF5D8, #F6D88E); color: #3A2410; border: 2px dashed rgba(58,36,16,.35); box-shadow: 0 14px 28px rgba(43,34,48,.25); font-family: var(--f-ui); }
+.vale::before, .vale::after { content: ''; position: absolute; top: 50%; width: 24px; height: 24px; margin-top: -12px; border-radius: 50%; background: var(--papel); box-shadow: inset 0 0 0 1px rgba(58,36,16,.15); }
+.vale::before { left: -13px; } .vale::after { right: -13px; }
+.vale__eyebrow { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #8A5A1E; }
+.vale__titulo { margin: .25rem 0 .45rem; font: 400 1.6rem/1.15 var(--f-display); }
+.vale__detalle { margin: 0; font-size: .98rem; }
+.vale__vigencia { margin: .55rem 0 0; font-size: .84rem; opacity: .8; }
+.vale__sello { position: absolute; top: 14px; right: 16px; display: none; padding: .1rem .55rem; border: 3px solid var(--tinta-roja); border-radius: 8px; color: var(--tinta-roja); font-weight: 700; font-size: .82rem; letter-spacing: .1em; transform: rotate(12deg); }
+.vale.canjeado .vale__sello { display: block; }
+.lista-corazones, .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.lista-corazones li { position: relative; padding-left: 1.7rem; }
+.lista-corazones li::before { content: '♥'; position: absolute; left: 0; top: .05em; font-size: .9em; color: var(--tinta-roja); }
+.pasos { counter-reset: paso; }
+.pasos li { counter-increment: paso; position: relative; min-height: 1.9rem; padding-left: 2.6rem; }
+.pasos li::before { content: counter(paso); position: absolute; left: 0; top: .12em; width: 1.85rem; height: 1.85rem; display: grid; place-items: center; border-radius: 50%; background: var(--tinta-roja); color: #fff; font: 600 .85rem/1 var(--f-ui); }
+.preguntas { display: grid; gap: .65rem; }
+.pregunta { margin: 0; padding: 12px 16px; border-radius: 10px; background: rgba(163,24,45,.06); border-left: 3px solid var(--tinta-roja); font-style: italic; }
+.pista { padding: 14px 18px; border-radius: 12px; background: rgba(238,122,149,.14); border: 1px solid rgba(163,24,45,.25); }
+.aviso-prueba { padding: 10px 14px; border-radius: 10px; border: 1px dashed #4A6FB8; background: rgba(29,79,166,.06); color: #2C4E92; font: 500 .88rem/1.4 var(--f-ui); }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.logro { color: var(--tinta-roja); font: 600 .95rem var(--f-ui); }
+.carta__nav { position: relative; display: flex; justify-content: space-between; gap: 10px; margin-top: 1.8rem; padding-top: 1.1rem; border-top: 1px solid rgba(43,34,48,.12); }
+.cielo-carta { margin: 0 0 1.3rem; padding: 18px 16px 14px; border-radius: 14px; background: radial-gradient(circle at 50% 30%, #1E2A60, #0B1230); color: var(--crema); text-align: center; font-family: var(--f-ui); box-shadow: inset 0 0 0 1px rgba(242,193,78,.3); }
+.cielo-carta svg { display: block; width: min(100%, 250px); height: auto; margin: 0 auto; overflow: visible; }
+.cielo-carta figcaption { margin-top: .4rem; font-size: .9rem; color: var(--texto-suave); }
+
+/* ==========================================================================
+   7) MOVIMIENTO REDUCIDO
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#casa">Saltar a las ventanas</a>
+<canvas id="cielo" aria-hidden="true"></canvas>
+
+<div class="escena" id="escena">
+  <div class="cielo-sup">
+    <header class="portada">
+      <p class="eyebrow">Calendario de Adviento · <span id="eyebrow-anio">2026</span></p>
+      <h1 class="titulo" id="titulo">24 noches <em>contigo</em></h1>
+      <p class="dedicatoria" id="dedicatoria"></p>
+      <p class="intro" id="intro"></p>
+      <div class="estado" id="estado" data-modo="cargando">
+        <p class="estado__fecha"><span class="punto" aria-hidden="true"></span><span id="estado-texto">Verificando la fecha…</span></p>
+        <p class="estado__cuenta" id="cuenta"></p>
+        <div class="estado__acciones">
+          <button class="btn btn--oro btn--chico" id="btn-hoy" type="button" hidden>Ir a la noche de hoy</button>
+          <button class="btn btn--linea btn--chico" id="btn-reintentar" type="button" hidden>Reintentar</button>
+        </div>
+      </div>
+    </header>
+    <div class="astros">
+      <div class="luna-caja" aria-hidden="true"><div class="luna" id="luna"></div></div>
+      <figure class="constelacion" id="constelacion-figura">
+        <svg id="constelacion" viewBox="0 0 220 200" role="img" aria-labelledby="constelacion-texto"></svg>
+        <figcaption id="constelacion-texto"></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="casa" id="casa" aria-label="La casa de nuestras noches: una ventana por cada noche de diciembre">
+    <div class="horizonte" aria-hidden="true">
+      <svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">
+        <defs><linearGradient id="g-niebla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2A66" stop-opacity="0"/><stop offset="1" stop-color="#2A1F55" stop-opacity=".6"/></linearGradient></defs>
+        <path d="M0 300V236Q160 214 330 230T720 222T1120 228T1600 218V300Z" fill="#131C45"/>
+        <path d="M190 300L392 128Q430 108 468 128L690 300Z" fill="#18234F"/>
+        <path d="M360 156L392 128Q430 108 468 128L500 156Q484 148 468 160Q452 146 432 158Q412 146 396 160Q378 148 360 156Z" fill="#43568E" opacity=".85"/>
+        <path d="M432 110C424 92 448 84 438 66C430 52 452 44 446 30" fill="none" stroke="rgba(201,210,234,.16)" stroke-width="8" stroke-linecap="round"/>
+        <path d="M820 300L930 214Q980 188 1030 200Q1090 172 1160 186Q1240 164 1320 184Q1390 192 1450 226L1560 300Z" fill="#16204B"/>
+        <path d="M1012 204Q1050 190 1090 178Q1120 172 1160 186Q1210 168 1250 172Q1290 170 1320 184Q1300 182 1280 190Q1250 180 1220 188Q1190 180 1160 194Q1130 182 1100 192Q1060 192 1012 204Z" fill="#41538A" opacity=".8"/>
+        <rect y="226" width="1600" height="74" fill="url(#g-niebla)"/>
+        <g id="ciudad"></g>
+      </svg>
+    </div>
+    <svg class="cable" id="cable" aria-hidden="true"><path id="cable-linea" fill="none" stroke="rgba(250,243,227,.5)" stroke-width="1.5"/></svg>
+    <button class="pinata" id="pinata" type="button" aria-label="Piñata de siete picos: dale un golpe">
+      <svg viewBox="-60 -112 120 176" aria-hidden="true">
+        <defs><linearGradient id="g-pinata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4007C"/><stop offset=".25" stop-color="#E4007C"/><stop offset=".25" stop-color="#F5A300"/><stop offset=".5" stop-color="#F5A300"/><stop offset=".5" stop-color="#00A5A8"/><stop offset=".75" stop-color="#00A5A8"/><stop offset=".75" stop-color="#8A4FD8"/><stop offset="1" stop-color="#8A4FD8"/></linearGradient></defs>
+        <g id="pinata-cuerpo">
+          <line x1="0" y1="-112" x2="0" y2="-18" stroke="rgba(250,243,227,.6)" stroke-width="1.6"/>
+          <g id="pinata-picos"></g>
+          <circle r="19" fill="url(#g-pinata)"/>
+          <circle r="19" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+          <circle cx="-6" cy="-7" r="5" fill="rgba(255,255,255,.25)"/>
+        </g>
+      </svg>
+    </button>
+
+    <div class="casa__remate">
+      <svg viewBox="0 0 400 190" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-remate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83496D"/><stop offset="1" stop-color="#7A4466"/></linearGradient>
+          <radialGradient id="g-estrella"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".5" stop-color="#F2C14E"/><stop offset="1" stop-color="#C98A22"/></radialGradient>
+        </defs>
+        <path d="M0 190V164C38 164 62 154 84 132C104 112 124 108 142 100C152 64 176 44 200 38C224 44 248 64 258 100C276 108 296 112 316 132C338 154 362 164 400 164V190Z" fill="url(#g-remate)"/>
+        <path id="remate-moldura" d="M0 164C38 164 62 154 84 132C104 112 124 108 142 100C152 64 176 44 200 38C224 44 248 64 258 100C276 108 296 112 316 132C338 154 362 164 400 164" fill="none" stroke="#C9B497" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M6 171C42 171 66 160 88 138C108 118 127 114 146 106C156 71 179 52 200 46C221 52 244 71 254 106C273 114 292 118 312 138C334 160 358 171 394 171" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2"/>
+        <circle cx="84" cy="132" r="7" fill="none" stroke="#C9B497" stroke-width="4"/>
+        <circle cx="316" cy="132" r="7" fill="none" stroke="#C9B497" stroke-width="4"/>
+        <g class="remate__estrella" transform="translate(200 22)"><circle r="17" fill="rgba(242,193,78,.22)"/><path d="M0-15L3.6-4L15 0L3.6 4L0 15L-3.6 4L-15 0L-3.6-4Z" fill="url(#g-estrella)"/></g>
+        <g id="focos-remate"></g>
+      </svg>
+      <div class="remate__oculo" id="slot-oculo"></div>
+    </div>
+
+    <div class="casa__muro">
+      <span class="casa__cornisa" aria-hidden="true"></span>
+      <span class="pilastra pilastra--izq" aria-hidden="true"></span>
+      <span class="pilastra pilastra--der" aria-hidden="true"></span>
+      <button class="gato" id="gato" type="button" tabindex="-1" aria-hidden="true">
+        <svg viewBox="0 0 60 64"><path id="gato-cola" d="M40 58C53 58 59 47 55 37C53 32 47 33 49 38C52 45 48 51 40 51Z" fill="#0B0912"/><path d="M14 63C9 51 12 37 20 31L17 13L25 21C28 20 32 20 35 21L43 13L40 31C48 37 51 51 46 63Z" fill="#0B0912"/><g id="gato-ojos" fill="#F2C14E"><ellipse cx="25" cy="28" rx="2.5" ry="3.1"/><ellipse cx="35" cy="28" rx="2.5" ry="3.1"/></g></svg>
+      </button>
+      <div class="papel" id="papel" aria-hidden="true"></div>
+      <ol class="ventanas" id="calendario" aria-label="Ventanas de las noches 2 a 24"></ol>
+      <span class="zocalo" aria-hidden="true"></span>
+    </div>
+    <div class="casa__banqueta" id="banqueta" aria-hidden="true"></div>
+  </section>
+</div>
+
+<footer class="pie">
+  <button class="btn btn--linea btn--chico" id="btn-sonido" type="button" aria-pressed="true">🔊 Sonido</button>
+  <button class="btn btn--linea btn--chico" id="btn-musica" type="button" aria-pressed="false">🎵 Música</button>
+  <button class="btn btn--linea btn--chico" id="btn-recordatorio" type="button">🔔 Recordatorio diario</button>
+  <button class="btn btn--linea btn--chico" id="btn-reiniciar" type="button" hidden>Reiniciar progreso (prueba)</button>
+  <p class="pie__firma" id="firma-pie"></p>
+</footer>
+
+<dialog class="modal" id="modal" aria-labelledby="modal-titulo">
+  <canvas class="confeti" id="confeti" aria-hidden="true"></canvas>
+  <div class="sobre" id="sobre" hidden>
+    <div class="sobre__fondo"></div>
+    <div class="sobre__carta"></div>
+    <div class="sobre__frente"></div>
+    <p class="sobre__para" id="sobre-para"></p>
+    <div class="sobre__solapa"></div>
+    <button class="lacre" id="lacre" type="button" aria-label="Romper el sello y abrir la carta">
+      <span class="lacre__mitad lacre__mitad--a" aria-hidden="true"></span>
+      <span class="lacre__mitad lacre__mitad--b" aria-hidden="true"></span>
+    </button>
+    <p class="sobre__pista" id="sobre-pista">Toca el sello para abrir tu carta</p>
+  </div>
+  <article class="carta" id="tarjeta">
+    <button class="carta__cerrar" id="modal-cerrar" type="button" aria-label="Cerrar">×</button>
+    <p class="carta__meta" id="modal-meta"></p>
+    <h2 class="carta__titulo" id="modal-titulo" tabindex="-1"></h2>
+    <div class="contenido" id="modal-contenido"></div>
+    <nav class="carta__nav" aria-label="Otras noches">
+      <button class="btn btn--papel btn--chico" id="modal-anterior" type="button">‹ Noche anterior</button>
+      <button class="btn btn--papel btn--chico" id="modal-siguiente" type="button">Noche siguiente ›</button>
+    </nav>
+  </article>
+</dialog>
+
+<div class="inundacion" id="inundacion" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" id="anuncio" aria-live="polite"></p>
+<div class="cinta-prueba" id="cinta-prueba" hidden>MODO PRUEBA</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="brillo" x="-3" y="-3" width="7" height="7"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <symbol id="flor" viewBox="-20 -20 40 40">
+      <g fill="#D72A3F"><path id="petalo" d="M0 0C4-6 4-13 0-19C-4-13-4-6 0 0Z"/><use href="#petalo" transform="rotate(60)"/><use href="#petalo" transform="rotate(120)"/><use href="#petalo" transform="rotate(180)"/><use href="#petalo" transform="rotate(240)"/><use href="#petalo" transform="rotate(300)"/></g>
+      <g fill="#A81C30" transform="rotate(30) scale(.68)"><use href="#petalo"/><use href="#petalo" transform="rotate(60)"/><use href="#petalo" transform="rotate(120)"/><use href="#petalo" transform="rotate(180)"/><use href="#petalo" transform="rotate(240)"/><use href="#petalo" transform="rotate(300)"/></g>
+      <circle r="2.8" fill="#F2C14E"/><circle cx="2.6" cy="1.3" r="1.1" fill="#9CBF3B"/><circle cx="-2.3" cy="1.8" r="1.1" fill="#9CBF3B"/>
+    </symbol>
+    <symbol id="hojita" viewBox="-8 -20 16 21"><path d="M0 0C6-5 6-13 0-19C-6-13-6-5 0 0Z" fill="#1F5C3C"/></symbol>
+  </defs>
+</svg>
+
+<!-- ========================================================================
+     CONTENIDO — Todo lo que se personaliza en cada regalo está aquí.
+     • {para} y {de} se reemplazan solos con los nombres de CONFIG.
+     • En "texto" separa párrafos con una línea en blanco. Se vale <b>, <i>, <a>.
+     • Campos opcionales por noche: foto+pie, fotos[], cancion{}, audio, video,
+       formatoVideo ('horizontal'|'vertical'), vale{}, lista[], pasos[],
+       ingredientes[], preguntas[], lugar{}, posdata, pista, archivo{}, firma.
+     • Un medio vacío ('') no se muestra al público; en modo prueba verás un aviso.
+     ======================================================================== -->
+<script>
+const CONFIG = {
+  para: 'Sofía',                 // quien recibe el regalo
+  de: 'Diego',                   // quien lo regala
+  titulo: '24 noches <em>contigo</em>',
+  intro: 'Cada noche de diciembre se enciende una ventana de esta casa. Tócale dos veces, como cuando se pide posada, y cada ventana que abras encenderá una estrella. El 24 te espera el portón.',
+  anio: 2026,                    // año de esta edición
+  zonaHoraria: 'America/Mexico_City',
+  horaApertura: 0,               // 0 = medianoche · 19 = cada puerta se abre a las 7:00 pm
+  horaRecordatorio: '20:00',     // hora del recordatorio diario (.ics)
+  whatsapp: '',                  // número para canjear vales, ej. '5215512345678' (vacío = elegir contacto)
+  idCalendario: 'sofia-diego-2026', // único por regalo: separa el progreso guardado
+  firmaPie: 'Hecho con amor ✨',
+  modoPrueba: false              // true SOLO para probar: activa ?fecha=2026-12-10T21:00 y ?falla=1
+};
+
+const DIAS = [
+  // ── Semana 1 · RECORDAR ───────────────────────────────────────────────
+  { dia: 1, tipo: 'carta', icono: '💌', titulo: 'Empieza nuestra cuenta regresiva', firma: true,
+    texto: `Hola, {para}:
+
+Este diciembre quise regalarte algo que no cabe en una caja: <b>24 noches</b>. Cada noche se abre una puerta nueva. A veces vas a encontrar un recuerdo, a veces un vale, a veces un reto para los dos.
+
+Cada puerta que abras enciende una estrella de nuestra constelación. El 24 vas a descubrir lo que dibujan.
+
+Sin prisa: si una noche no puedes entrar, la puerta te espera. ¿Empezamos?` },
+
+  { dia: 2, tipo: 'foto', icono: '📸', titulo: 'La primera foto',
+    foto: '', pie: 'El día que empezó todo',
+    texto: `Esta es la foto más antigua que tengo de nosotros. Míranos: no teníamos idea de todo lo que venía.
+
+Cuando la veo me acuerdo de los nervios, de las ganas de volver a verte y de que, desde ese día, algo cambió.` },
+
+  { dia: 3, tipo: 'cancion', icono: '🎵', titulo: 'Nuestra canción',
+    cancion: { titulo: 'Tú sí sabes quererme', artista: 'Natalia Lafourcade', enlace: '' },
+    texto: `Hay canciones que ya no son de quien las canta: son nuestras. Dale play, cierra los ojos y acuérdate de la primera vez que la escuchamos juntos.` },
+
+  { dia: 4, tipo: 'vale', icono: '🥞', titulo: 'Vale por un desayuno en la cama',
+    vale: { titulo: 'Un desayuno en la cama', detalle: 'Chilaquiles (verdes o rojos, tú decides), café de olla y cero prisas.', vigencia: 'Canjeable cualquier domingo de diciembre.' },
+    texto: `Cuando lo quieras usar, presiona “Canjear por WhatsApp” y yo me encargo del resto.` },
+
+  { dia: 5, tipo: 'carta', icono: '💛', titulo: 'Cinco cosas que me enamoraron de ti', firma: true,
+    texto: `Una vez me preguntaste por qué. Aquí van cinco razones (la lista completa no cabría en esta puerta):`,
+    lista: ['Cómo te ríes cuando algo te da muchísima risa.', 'Que siempre te acuerdas de los detalles pequeños.', 'Tu forma de cuidar a la gente que quieres.', 'Que conmigo puedes ser exactamente como eres.', 'Que cada día encuentro una razón nueva para elegirte.'] },
+
+  { dia: 6, tipo: 'reto', icono: '📵', titulo: 'Reto: una cita sin celulares',
+    texto: `Esta noche (o la que elijas esta semana) nos regalamos dos horas sin pantallas. Solo nosotros.`,
+    pasos: ['Guardemos los celulares en un cajón durante dos horas.', 'Preparemos algo de cenar juntos, aunque salga raro.', 'Pongamos música y no la cambiemos por ninguna pantalla.', 'Para cerrar: cuéntame lo mejor de tu semana y yo te cuento la mía.'] },
+
+  { dia: 7, tipo: 'lugar', icono: '📍', titulo: 'Donde empezó todo',
+    lugar: { nombre: 'El lugar donde nos conocimos', mapa: 'https://www.google.com/maps/search/?api=1&query=Parque+Mexico+Condesa+CDMX' },
+    texto: `Si cierro los ojos todavía puedo ver ese lugar: la luz, lo que traías puesto, lo que platicamos. Esta semana vamos a volver, aunque sea un ratito.` },
+
+  // ── Semana 2 · CONSENTIR ──────────────────────────────────────────────
+  { dia: 8, tipo: 'audio', icono: '🎧', titulo: 'Escúchame',
+    audio: '',
+    texto: `Hoy no te escribí: te grabé algo. Ponte audífonos, busca un lugar tranquilo y regálame un minuto.` },
+
+  { dia: 9, tipo: 'vale', icono: '🍿', titulo: 'Vale por una noche de película',
+    vale: { titulo: 'Una noche de película', detalle: 'Tú eliges la película (sin quejas mías). Yo pongo palomitas, chocolate caliente y cobija.', vigencia: 'Válido cualquier noche de diciembre.' },
+    texto: `Advertencia: incluye abrazos durante los créditos.` },
+
+  { dia: 10, tipo: 'preguntas', icono: '💬', titulo: 'Preguntas para una cena',
+    texto: `Esta noche platiquemos como al principio. Elige tres preguntas para nuestra cena (o todas, si te animas):`,
+    preguntas: ['¿Cuál fue tu momento favorito de este año?', '¿Qué es algo que nunca te he preguntado y te gustaría que supiera?', '¿Qué canción te recuerda a nosotros y por qué?', '¿A dónde te gustaría que viajáramos juntos?', '¿Qué detalle pequeño mío te hace sentir querido o querida?', '¿Qué sueño quieres cumplir el próximo año?'] },
+
+  { dia: 11, tipo: 'receta', icono: '☕', titulo: 'Ponche para dos',
+    texto: `Ya llegó el frío, así que hoy toca ponche. Te dejo la receta para que lo hagamos juntos:`,
+    ingredientes: ['2 litros de agua', '1 raja de canela', '1 piloncillo pequeño (o al gusto)', '6 tejocotes', '3 guayabas en cuartos', '1 manzana en cubos', '1 trozo de caña en tiras', 'Ciruelas pasa y pasitas, al gusto'],
+    pasos: ['Hierve el agua con la canela y el piloncillo hasta que se deshaga.', 'Agrega los tejocotes y la caña; deja 10 minutos.', 'Suma guayaba, manzana y frutos secos; 15 minutos más a fuego bajo.', 'Sirve en dos tazas y brindemos por nosotros.'] },
+
+  { dia: 12, tipo: 'carta', icono: '🌱', titulo: 'Lo que aprendí de ti este año', firma: true,
+    texto: `Este año aprendí muchas cosas, pero las más importantes las aprendí de ti.
+
+Que la paciencia también es una forma de amor. Que se vale pedir ayuda. Que los planes más sencillos, contigo, se vuelven los mejores.
+
+Gracias por enseñarme sin darte cuenta.` },
+  { dia: 13, tipo: 'vale', icono: '💆', titulo: 'Vale por un masaje sin prisa',
+    vale: { titulo: 'Un masaje de 20 minutos', detalle: 'Con crema, música tranquila y cero “ya casi”. No pido nada a cambio.', vigencia: 'Canjeable cuando lo necesites.' },
+    texto: `Para el estrés de diciembre (posadas, tráfico, compras de último minuto): este vale.` },
+
+  { dia: 14, tipo: 'foto', icono: '📷', titulo: 'Mi foto favorita de ti',
+    foto: '', pie: 'Mi foto favorita',
+    texto: `Hay una foto tuya que veo más veces de las que admitiría. Esta. No sé si es tu sonrisa o lo que estabas sintiendo, pero cada vez que la veo pienso: qué suerte tengo.` },
+
+  // ── Semana 3 · CELEBRAR ───────────────────────────────────────────────
+  { dia: 15, tipo: 'video', icono: '🎬', titulo: 'Un mensaje que no esperabas',
+    video: '', formatoVideo: 'vertical',
+    texto: `Le pedí a algunas personas que te quieren mucho que te dijeran algo. Dale play (y ten pañuelos cerca).` },
+
+  { dia: 16, tipo: 'reto', icono: '🪅', titulo: 'Nuestra posada',
+    texto: `Hoy empiezan las posadas. Esta noche organizamos la nuestra, aunque seamos solo dos.`,
+    pasos: ['Recalentemos el ponche de la noche 11 (o hagamos uno nuevo).', 'Pongamos villancicos y apaguemos la luz grande.', 'Llenemos una bolsita de dulces: será nuestra mini piñata.', 'Cerremos con una foto con luces de bengala.'] },
+
+  { dia: 17, tipo: 'carta', icono: '🕰️', titulo: 'Carta para dentro de cinco años', firma: true,
+    texto: `Hoy te escribo pensando en nosotros dentro de cinco años.
+
+Me imagino una casa con más plantas de las que podemos cuidar, viajes que todavía no planeamos y la misma forma de mirarnos que tenemos hoy.
+
+No sé exactamente cómo será. Solo sé que quiero averiguarlo contigo.` },
+
+  { dia: 18, tipo: 'playlist', icono: '🎶', titulo: 'La banda sonora de nuestro año',
+    cancion: { titulo: 'Nuestro año en canciones', artista: 'Una playlist hecha para ti', enlace: '', buscar: 'canciones de amor en español' },
+    texto: `Hice una playlist con canciones que me recuerdan a ti. Ponla mientras haces algo cotidiano (manejar, cocinar, envolver regalos) y piensa un poquito en mí.` },
+
+  { dia: 19, tipo: 'reto', icono: '✨', titulo: 'Ruta de luces',
+    texto: `Diciembre se ve mejor iluminado. Hoy salimos a cazar luces navideñas.`,
+    pasos: ['Busquemos el lugar con más luces de la ciudad: una plaza, un parque o una calle decorada.', 'Compremos un chocolate caliente o un tamal para el camino.', 'Tomémonos una foto con las luces detrás.', 'Elige tu luz favorita y pide un deseo en voz baja.'] },
+
+  { dia: 20, tipo: 'vale', icono: '🃏', titulo: 'Vale comodín',
+    vale: { titulo: 'Un “sí” para lo que quieras', detalle: 'Un plan, un antojo o una salida: tú lo pides y yo digo que sí (dentro de lo razonable 😉).', vigencia: 'Úsalo antes del Día de Reyes.' },
+    texto: `El vale más poderoso del calendario. Úsalo con sabiduría.` },
+
+  { dia: 21, tipo: 'carta', icono: '🌙', titulo: 'La noche más larga del año', firma: true,
+    audio: '',
+    texto: `Hoy es el solsticio de invierno: la noche más larga del año.
+
+Y aun así, cuando estoy contigo, se me hace corta.
+
+Te propongo algo: apaguemos todo, salgamos cinco minutos a ver el cielo y pidamos un deseo a la estrella más brillante.` },
+
+  // ── Final · SOÑAR ─────────────────────────────────────────────────────
+  { dia: 22, tipo: 'foto', icono: '🖼️', titulo: 'Nuestro año en fotos',
+    fotos: [],
+    texto: `Doce fotos, doce meses, un mismo nosotros. Gracias por cada uno de estos momentos (y por los que no salieron en foto).` },
+
+  { dia: 23, tipo: 'carta', icono: '🗺️', titulo: 'Lo que quiero vivir contigo en 2027', firma: true,
+    texto: `Mañana es Nochebuena. Antes de llegar, quiero dejarte por escrito lo que sueño para nosotros el próximo año:`,
+    lista: ['Un viaje a un lugar donde ninguno de los dos haya estado.', 'Aprender algo nuevo juntos: ¿baile, cocina, un idioma?', 'Más domingos sin planes.', 'Celebrar cada pequeño logro, tuyo y mío.', 'Seguir eligiéndonos, todos los días.'],
+    posdata: 'Tu turno: mándame tus tres deseos para 2027 y mañana los leemos juntos.' },
+
+  { dia: 24, tipo: 'final', icono: '🌟', titulo: 'Nochebuena', firma: true,
+    video: '', formatoVideo: 'horizontal',
+    texto: `{para}:
+
+Llegamos a la noche 24. Gracias por abrir cada puerta conmigo, por reírte con los vales, por aguantar mis canciones y por cada estrella que encendiste.
+
+Mira nuestra constelación: cada noche que abriste fue dibujando esto. Así me siento contigo, como si cada día juntos encendiera algo nuevo.
+
+No sé qué traerá el próximo año, pero sé que quiero vivirlo a tu lado. Feliz Nochebuena, mi amor.`,
+    pista: 'Tu último regalo no está en la pantalla: búscalo donde guardamos las cobijas. 🎁',
+    postal: true }
+];
+</script>
+
+<!-- Librerías descargadas en /vendor: GSAP 3.15.1 (+ SplitText, DrawSVG, MotionPath, CustomEase, Physics2D) y canvas-confetti 1.9.4.
+     Si subes solo index.html sin la carpeta vendor/, se cargan desde jsDelivr. Sin ninguna, el calendario funciona igual (sin animaciones). -->
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="vendor/CustomEase.min.js"></script>
+<script src="vendor/Physics2DPlugin.min.js"></script>
+<script src="vendor/confetti.browser.js"></script>
+<script>
+  if (!window.gsap) ['gsap', 'SplitText', 'DrawSVGPlugin', 'MotionPathPlugin', 'CustomEase', 'Physics2DPlugin'].forEach(function (n) { document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/' + n + '.min.js"><\/script>'); });
+  if (!window.confetti) document.write('<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"><\/script>');
+</script>
+
+<!-- ========================================================================
+     LÓGICA — No necesitas tocar nada de aquí para personalizar el calendario.
+     ======================================================================== -->
+<script>
+(() => {
+'use strict';
+
+/* ---------- 1. Utilidades ---------- */
+const $ = (sel) => document.querySelector(sel);
+const TOTAL = 24;
+const params = new URLSearchParams(location.search);
+const PRUEBA = CONFIG.modoPrueba === true;
+const REDUCIR_MOV = window.matchMedia('(prefers-reduced-motion: reduce)');
+const NOMBRE_TIPO = { carta: 'Carta', foto: 'Recuerdo', cancion: 'Canción', playlist: 'Playlist', vale: 'Vale', reto: 'Reto', audio: 'Nota de voz', video: 'Video', preguntas: 'Preguntas', receta: 'Receta', lugar: 'Lugar', final: 'Nochebuena' };
+const nombres = (s = '') => String(s).replace(/\{para\}/g, CONFIG.para).replace(/\{de\}/g, CONFIG.de);
+const dosDig = (n) => String(n).padStart(2, '0');
+const datoDia = (n) => DIAS.find((d) => d.dia === n) || { dia: n, tipo: 'carta', titulo: `Noche ${n}`, texto: '' };
+const sinEtiquetas = (s) => String(s).replace(/<[^>]+>/g, '');
+
+function crear(etiqueta, props = {}, ...hijos) {
+  const el = document.createElement(etiqueta);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'html') el.innerHTML = v;
+    else if (k === 'texto') el.textContent = v;
+    else if (k in el) el[k] = v;
+    else el.setAttribute(k, v);
+  }
+  for (const h of hijos) if (h) el.append(h);
+  return el;
+}
+function boton(texto, clase, accion) {
+  const b = crear('button', { type: 'button', className: `btn ${clase}`, texto });
+  b.addEventListener('click', accion);
+  return b;
+}
+function parrafos(texto) {
+  return nombres(texto).trim().split(/\n\s*\n/).map((p) => `<p>${p.trim().replace(/\n/g, '<br>')}</p>`).join('');
+}
+function descargar(blob, nombre) {
+  const url = URL.createObjectURL(blob);
+  const a = crear('a', { href: url, download: nombre });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/* ---------- 2. Progreso guardado en este dispositivo ---------- */
+const CLAVE = `adviento:${CONFIG.idCalendario}${PRUEBA ? ':prueba' : ''}`;
+const estado = (() => {
+  const base = { visitadas: [], vales: [], retos: [], sonido: true, musica: false, maxVerificado: 0 };
+  try { return { ...base, ...JSON.parse(localStorage.getItem(CLAVE) || '{}') }; } catch { return base; }
+})();
+function guardar() {
+  try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch { /* navegación privada: seguimos sin guardar */ }
+}
+
+/* ---------- 3. Fecha confiable (NUNCA el reloj del dispositivo) ----------
+   Pedimos la hora a varias fuentes externas a la vez y usamos la primera que
+   responda bien. Después avanzamos con performance.now(), un cronómetro que no
+   cambia aunque alguien mueva la hora de su celular o computadora.            */
+const FMT_PARTES = new Intl.DateTimeFormat('en-US', { timeZone: CONFIG.zonaHoraria, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' });
+const FMT_LARGO = new Intl.DateTimeFormat('es-MX', { timeZone: CONFIG.zonaHoraria, weekday: 'long', day: 'numeric', month: 'long' });
+const FMT_HORA = new Intl.DateTimeFormat('es-MX', { timeZone: CONFIG.zonaHoraria, hour: 'numeric', minute: '2-digit' });
+
+function partes(epoch) {
+  const o = {};
+  for (const p of FMT_PARTES.formatToParts(new Date(epoch))) o[p.type] = p.value;
+  return { anio: +o.year, mes: +o.month, dia: +o.day, hora: +o.hour % 24, min: +o.minute, seg: +o.second };
+}
+// Convierte una fecha/hora "de pared" en la zona configurada a milisegundos UTC
+function epochLocal(anio, mes, dia, hora = 0, min = 0) {
+  const supuesto = Date.UTC(anio, mes - 1, dia, hora, min);
+  const p = partes(supuesto);
+  return supuesto - (Date.UTC(p.anio, p.mes - 1, p.dia, p.hora, p.min, p.seg) - supuesto);
+}
+const APERTURAS = Array.from({ length: TOTAL }, (_, i) => epochLocal(CONFIG.anio, 12, i + 1, CONFIG.horaApertura));
+
+const FUENTES_HORA = [
+  { nombre: 'WorldTimeAPI', url: `https://worldtimeapi.org/api/timezone/${CONFIG.zonaHoraria}`,
+    leer: async (r) => (await r.json()).unixtime * 1000 },
+  { nombre: 'TimeAPI.io', url: 'https://timeapi.io/api/Time/current/zone?timeZone=UTC',
+    leer: async (r) => { const j = await r.json(); return Date.UTC(j.year, j.month - 1, j.day, j.hour, j.minute, j.seconds, j.milliSeconds); } },
+  { nombre: 'Cloudflare', url: 'https://www.cloudflare.com/cdn-cgi/trace',
+    leer: async (r) => parseFloat(((await r.text()).match(/^ts=([\d.]+)/m) || [])[1]) * 1000 },
+  { nombre: 'tu servidor', mismoOrigen: true, metodo: 'HEAD', url: location.href.split('#')[0],
+    leer: async (r) => Date.parse(r.headers.get('date')) + (parseInt(r.headers.get('age'), 10) || 0) * 1000 }
+];
+
+const reloj = { base: 0, perf: 0, fuente: '', verificado: false, ultimaSync: 0 };
+const ahora = () => reloj.base + (performance.now() - reloj.perf);
+
+async function consultar(fuente) {
+  if (PRUEBA && params.has('falla')) throw new Error('Falla simulada (modo prueba)');
+  const ctrl = new AbortController();
+  const limite = setTimeout(() => ctrl.abort(), 6000);
+  const t0 = performance.now();
+  try {
+    const r = await fetch(fuente.url, { method: fuente.metodo || 'GET', cache: 'no-store', signal: ctrl.signal });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const epoch = await fuente.leer(r);
+    const t1 = performance.now();
+    if (!Number.isFinite(epoch) || epoch < Date.UTC(2024, 0, 1) || epoch > Date.UTC(2100, 0, 1)) throw new Error('Hora inválida');
+    return { epoch: epoch + (t1 - t0) / 2, perf: t1, fuente: fuente.nombre };
+  } finally { clearTimeout(limite); }
+}
+
+async function sincronizar() {
+  // Solo en modo prueba: ?fecha=2026-12-10 o ?fecha=2026-12-10T21:30 (hora de la zona configurada)
+  const simulada = PRUEBA && (params.get('fecha') || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/);
+  if (simulada) {
+    const [, a, m, d, h = '12', mi = '0'] = simulada;
+    Object.assign(reloj, { base: epochLocal(+a, +m, +d, +h, +mi), perf: performance.now(), fuente: 'fecha simulada', verificado: true, ultimaSync: performance.now() });
+    return true;
+  }
+  const fuentes = FUENTES_HORA.filter((f) => !f.mismoOrigen || location.protocol.startsWith('http'));
+  try {
+    const r = await Promise.any(fuentes.map(consultar));
+    Object.assign(reloj, { base: r.epoch, perf: r.perf, fuente: r.fuente, verificado: true, ultimaSync: performance.now() });
+    return true;
+  } catch {
+    return false; // todas fallaron: el calendario se queda cerrado (o en lo ya verificado)
+  }
+}
+
+// ¿Cuántas noches están abiertas? 0 = antes del 1 de dic · 24 = todas
+function nochesAbiertas() {
+  if (!reloj.verificado) return Math.min(estado.maxVerificado || 0, TOTAL);
+  const t = ahora();
+  let n = 0;
+  while (n < TOTAL && t >= APERTURAS[n]) n++;
+  return n;
+}
+function diaDeHoy(n) {
+  if (!reloj.verificado || n < 1) return 0;
+  return (n < TOTAL || ahora() < APERTURAS[TOTAL - 1] + 864e5) ? n : 0;
+}
+function cuandoAbre(dia) {
+  const fecha = FMT_LARGO.format(APERTURAS[dia - 1]);
+  return CONFIG.horaApertura ? `${fecha} a las ${FMT_HORA.format(APERTURAS[dia - 1])}` : fecha;
+}
+function formatoCuenta(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+  return `${d ? `${d} d ` : ''}${dosDig(h)}:${dosDig(m)}:${dosDig(s % 60)}`;
+}
+
+/* ---------- 4. Estado en la cabecera ---------- */
+let sincronizando = false, modoPrevio = '', reintento = 0;
+function pintarEstado() {
+  const n = nochesAbiertas();
+  let modo, mensaje, cuenta = '';
+  if (reloj.verificado) {
+    modo = 'ok';
+    const t = ahora(), hoyTxt = FMT_LARGO.format(t);
+    if (n === 0) {
+      mensaje = `Hoy es ${hoyTxt}. ¡Ya casi empezamos!`;
+      cuenta = `La primera noche se abre en <strong>${formatoCuenta(APERTURAS[0] - t)}</strong>`;
+    } else if (n < TOTAL) {
+      mensaje = `Hoy es ${hoyTxt} · ${n === 1 ? 'ya puedes abrir la primera noche' : `tienes ${n} noches abiertas`}`;
+      cuenta = `La noche ${n + 1} se abre en <strong>${formatoCuenta(APERTURAS[n] - t)}</strong>`;
+    } else {
+      mensaje = diaDeHoy(n) === TOTAL ? '¡Es Nochebuena! Todas las ventanas están encendidas.' : '¡Feliz Navidad! Todas las ventanas siguen encendidas para ti.';
+    }
+    if (PRUEBA) mensaje += ` (fuente: ${reloj.fuente})`;
+  } else if (estado.maxVerificado > 0) {
+    modo = 'offline'; mensaje = 'Sin conexión: te mostramos las noches que ya tenías abiertas.';
+  } else if (sincronizando) {
+    modo = 'cargando'; mensaje = 'Verificando la fecha…';
+  } else {
+    modo = 'error'; mensaje = 'No pudimos verificar la fecha. Revisa tu conexión e inténtalo de nuevo.';
+  }
+  $('#estado').dataset.modo = modo;
+  const txt = $('#estado-texto');
+  if (txt.textContent !== mensaje) txt.textContent = mensaje;
+  $('#cuenta').innerHTML = cuenta;
+  $('#btn-reintentar').hidden = !(modo === 'error' || modo === 'offline');
+  const hoy = diaDeHoy(n), bHoy = $('#btn-hoy');
+  bHoy.hidden = !hoy;
+  if (hoy) bHoy.textContent = estado.visitadas.includes(hoy) ? `Volver a la noche ${hoy}` : `Ir a la noche ${hoy} ✨`;
+  if (modo !== modoPrevio) { anunciar(mensaje); modoPrevio = modo; }
+}
+function anunciar(msg) {
+  const a = $('#anuncio');
+  a.textContent = '';
+  setTimeout(() => { a.textContent = msg; }, 60);
+}
+async function sincronizarYPintar() {
+  clearTimeout(reintento);
+  sincronizando = true; pintarEstado();
+  const ok = await sincronizar();
+  sincronizando = false;
+  actualizarPuertas(); pintarEstado();
+  if (!ok) reintento = setTimeout(sincronizarYPintar, 30000); // reintento automático cada 30 s
+  return ok;
+}
+
+/* ---------- 7. Constelación: 24 puntos que dibujan un corazón ---------- */
+const PUNTOS = (() => {
+  const muestras = [], N = 720;
+  for (let i = 0; i <= N; i++) {
+    const t = (i / N) * Math.PI * 2;
+    const hx = 16 * Math.sin(t) ** 3;
+    const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+    muestras.push([110 + hx * 6.1, 22 + (12 - hy) * 5.9]);
+  }
+  const acum = [0];
+  for (let i = 1; i < muestras.length; i++) acum.push(acum[i - 1] + Math.hypot(muestras[i][0] - muestras[i - 1][0], muestras[i][1] - muestras[i - 1][1]));
+  const largo = acum[acum.length - 1], puntos = [];
+  for (let k = 0, j = 0; k < TOTAL; k++) { while (acum[j] < (k / TOTAL) * largo) j++; puntos.push(muestras[j].map((v) => +v.toFixed(1))); }
+  return puntos;
+})();
+function destello(x, y, r) {
+  return `M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`;
+}
+
+/* ---------- 9. Descargas: recordatorio (.ics) y postal (.png) ---------- */
+function descargarRecordatorio() {
+  const [hh, mm] = String(CONFIG.horaRecordatorio || '20:00').split(':').map(Number);
+  const utc = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const url = location.href.split(/[?#]/)[0];
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Calendario de Adviento//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', `UID:${CONFIG.idCalendario}-recordatorio@adviento`, `DTSTAMP:${utc(reloj.verificado ? ahora() : Date.now())}`,
+    `DTSTART:${utc(epochLocal(CONFIG.anio, 12, 1, hh || 0, mm || 0))}`, 'DURATION:PT15M', 'RRULE:FREQ=DAILY;COUNT=24',
+    'SUMMARY:✨ Toca la ventana de hoy', `DESCRIPTION:Tu calendario de Adviento te espera: ${url}`, `URL:${url}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Toca la ventana de hoy', 'TRIGGER:PT0M', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  descargar(new Blob([ics], { type: 'text/calendar;charset=utf-8' }), 'recordatorio-adviento.ics');
+  toast('🔔 Abre el archivo descargado para agregar el recordatorio a tu calendario.');
+}
+function trazarDestello(x, cx, cy, r) {
+  x.moveTo(cx, cy - r); x.quadraticCurveTo(cx, cy, cx + r, cy); x.quadraticCurveTo(cx, cy, cx, cy + r);
+  x.quadraticCurveTo(cx, cy, cx - r, cy); x.quadraticCurveTo(cx, cy, cx, cy - r);
+}
+async function descargarPostal() {
+  try { await Promise.all([document.fonts.load('400 88px Gloock'), document.fonts.load('400 70px Parisienne'), document.fonts.load('600 26px Outfit')]); } catch { /* fuentes del sistema */ }
+  const W = 1080, H = 1350, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const fondo = x.createRadialGradient(W / 2, -120, 60, W / 2, H / 2, H);
+  fondo.addColorStop(0, '#2A4C8E'); fondo.addColorStop(0.55, '#0B1630'); fondo.addColorStop(1, '#060C1E');
+  x.fillStyle = fondo; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#FFF6D8';
+  for (let i = 0; i < 170; i++) { x.globalAlpha = 0.2 + Math.random() * 0.7; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, 0.4 + Math.random() * 1.9, 0, 6.29); x.fill(); }
+  x.globalAlpha = 1;
+  x.strokeStyle = 'rgba(242,193,78,.75)'; x.lineWidth = 3; x.strokeRect(42, 42, W - 84, H - 84);
+  x.strokeStyle = 'rgba(242,193,78,.3)'; x.lineWidth = 1.5; x.strokeRect(58, 58, W - 116, H - 116);
+  const esc = 3.5, ox = W / 2 - 110 * esc, oy = 215, P = PUNTOS.map(([px, py]) => [ox + px * esc, oy + py * esc]);
+  x.save();
+  x.shadowColor = 'rgba(242,193,78,.9)'; x.shadowBlur = 16; x.strokeStyle = 'rgba(242,193,78,.8)'; x.lineWidth = 2.4;
+  x.beginPath(); P.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.closePath(); x.stroke();
+  x.fillStyle = '#F7D98B';
+  P.forEach(([px, py]) => { x.beginPath(); trazarDestello(x, px, py, 15); x.fill(); });
+  x.restore();
+  x.textAlign = 'center';
+  x.fillStyle = '#9CC8EA'; x.font = '600 26px Outfit, sans-serif';
+  if ('letterSpacing' in x) x.letterSpacing = '8px';
+  x.fillText('NUESTRA CONSTELACIÓN', W / 2, 150);
+  if ('letterSpacing' in x) x.letterSpacing = '0px';
+  x.fillStyle = '#F2C14E'; x.font = '400 88px Gloock, Georgia, serif'; x.fillText(sinEtiquetas(CONFIG.titulo), W / 2, 1035, W - 160);
+  x.fillStyle = '#E0607E'; x.font = '400 70px Parisienne, cursive'; x.fillText(`Para ${CONFIG.para}, con amor de ${CONFIG.de}`, W / 2, 1125, W - 160);
+  x.fillStyle = '#C9D3E6'; x.font = '500 30px Outfit, sans-serif'; x.fillText(`Nochebuena ${CONFIG.anio} · 24 noches, 24 estrellas`, W / 2, 1200, W - 160);
+  c.toBlob((blob) => blob && descargar(blob, `postal-nochebuena-${CONFIG.anio}.png`), 'image/png');
+  toast('🖼️ Tu postal se está descargando.');
+}
+
+/* =======================================================================
+   CAPA VISUAL — la casa, las ventanas, el sobre y los juguetes (GSAP)
+   ======================================================================= */
+const G = window.gsap || null;
+if (G) G.registerPlugin(...[window.SplitText, window.DrawSVGPlugin, window.MotionPathPlugin, window.CustomEase, window.Physics2DPlugin].filter(Boolean));
+const conMovimiento = () => !!G && !REDUCIR_MOV.matches;
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svg(etiqueta, attrs = {}, ...hijos) {
+  const el = document.createElementNS(SVGNS, etiqueta);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  for (const h of hijos) if (h) el.append(h);
+  return el;
+}
+const azar = (a, b) => a + Math.random() * (b - a);
+const esMovil = () => innerWidth < 700;
+const modal = $('#modal');
+const puertas = [];
+let abiertasPrevias = -1, diaAbierto = 0;
+
+/* ---------- 5. La casa ---------- */
+// Noches 2–23 salteadas, como en los calendarios clásicos. La 1 es el óculo del remate y la 24 el portón.
+const ORDEN = [7, 15, 3, 20, 11, 18, 2, 13, 22, 9, 5, 16, 19, 4, 12, 8, 23, 14, 6, 21, 10, 17];
+const POS = (() => {
+  const d = [], m = [];
+  for (let f = 1; f <= 3; f++) for (let c = 1; c <= 6; c++) d.push([f, c]);
+  d.push([4, 1], [4, 2], [4, 5], [4, 6]);
+  for (let f = 1; f <= 5; f++) for (let c = 1; c <= 4; c++) m.push([f, c]);
+  m.push([6, 1], [6, 4]);
+  const pos = { 24: { d: [4, '3 / span 2'], m: [6, '2 / span 2'] } };
+  ORDEN.forEach((dia, i) => { pos[dia] = { d: d[i], m: m[i] }; });
+  return pos;
+})();
+
+function macetaSvg() {
+  return svg('svg', { viewBox: '0 0 100 40', 'aria-hidden': 'true' },
+    svg('use', { href: '#hojita', x: '4', y: '8', width: '18', height: '26', transform: 'rotate(-28 13 34)' }),
+    svg('use', { href: '#hojita', x: '78', y: '8', width: '18', height: '26', transform: 'rotate(28 87 34)' }),
+    svg('use', { href: '#flor', x: '6', y: '6', width: '32', height: '32' }),
+    svg('use', { href: '#flor', x: '33', y: '0', width: '35', height: '35' }),
+    svg('use', { href: '#flor', x: '62', y: '6', width: '31', height: '31' }));
+}
+function coronaSvg() {
+  const s = svg('svg', { viewBox: '-50 -50 100 100', 'aria-hidden': 'true' },
+    svg('circle', { r: '33', fill: 'none', stroke: '#1F5C3C', 'stroke-width': '15' }),
+    svg('circle', { r: '33', fill: 'none', stroke: '#2F7D52', 'stroke-width': '6', 'stroke-dasharray': '4 7' }));
+  for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 - Math.PI / 2; s.append(svg('use', { href: '#flor', x: (Math.cos(a) * 33 - 10).toFixed(1), y: (Math.sin(a) * 33 - 10).toFixed(1), width: '20', height: '20' })); }
+  s.append(svg('path', { d: 'M0 31L-15 46L-9 31ZM0 31L15 46L9 31Z', fill: '#B3263A' }), svg('circle', { cy: '31', r: '5.5', fill: '#D72A3F' }));
+  return s;
+}
+function farolSvg() {
+  return svg('svg', { viewBox: '0 0 30 56', 'aria-hidden': 'true' },
+    svg('circle', { class: 'v-farol__luz', cx: '15', cy: '24', r: '24', fill: 'rgba(255,190,90,.28)' }),
+    svg('path', { d: 'M15 0V6M7 10H23L20 6H10Z', fill: '#1F1C26', stroke: '#1F1C26', 'stroke-width': '2' }),
+    svg('rect', { class: 'v-farol__luz', x: '9', y: '11', width: '12', height: '22', rx: '2', fill: '#FFC765' }),
+    svg('path', { d: 'M8 10H22V34H8ZM15 10V34', fill: 'none', stroke: '#1F1C26', 'stroke-width': '2' }),
+    svg('path', { d: 'M6 34H24L21 40H9Z', fill: '#1F1C26' }));
+}
+
+function crearVentana(dia) {
+  const tipo = dia === 1 ? 'oculo' : dia === TOTAL ? 'puerta' : 'arco';
+  const btn = crear('button', { type: 'button', className: `ventana ventana--${tipo}` });
+  btn.dataset.dia = dia;
+  const hoja = (lado) => crear('span', { className: `v-hoja v-hoja--${lado}` },
+    crear('span', { className: 'v-cara' }), crear('span', { className: 'v-cara v-cara--atras' }),
+    tipo === 'puerta' ? crear('span', { className: 'v-aldaba' }) : null);
+  const vano = crear('span', { className: 'v-vano' },
+    crear('span', { className: 'v-resplandor' }),
+    crear('span', { className: 'v-interior' }, crear('span', { className: 'v-cortina v-cortina--izq' }), crear('span', { className: 'v-cortina v-cortina--der' }), crear('span', { className: 'v-icono' })),
+    ...(tipo === 'oculo' ? [hoja('unica')] : [hoja('izq'), hoja('der')]));
+  btn.append(crear('span', { className: 'v-marco' }, vano), crear('span', { className: 'v-azulejo', texto: String(dia) }), crear('span', { className: 'v-sello', texto: '♥' }), crear('span', { className: 'v-hoy', texto: 'Hoy' }));
+  if (tipo === 'arco') {
+    btn.append(crear('span', { className: 'v-repisa' }));
+    const deco = ['maceta', 'balcon', 'maceta', 'nada', 'balcon'][dia % 5];
+    if (deco === 'maceta') btn.append(crear('span', { className: 'v-maceta' }, macetaSvg()));
+    if (deco === 'balcon') btn.append(crear('span', { className: 'v-balcon' }));
+  }
+  if (tipo === 'puerta') btn.append(crear('span', { className: 'v-corona' }, coronaSvg()), crear('span', { className: 'v-farol' }, farolSvg()), crear('span', { className: 'v-escalon' }));
+  btn.addEventListener('click', (e) => alTocar(dia, e));
+  return btn;
+}
+
+function construirCasa() {
+  const ol = $('#calendario');
+  for (let dia = 1; dia <= TOTAL; dia++) {
+    const btn = crearVentana(dia);
+    puertas.push(btn);
+    if (dia === 1) { $('#slot-oculo').append(btn); continue; }
+    const p = POS[dia], li = crear('li', { className: `v-celda${dia === TOTAL ? ' v-celda--puerta' : ''}` }, btn);
+    li.style.setProperty('--fd', p.d[0]); li.style.setProperty('--cd', p.d[1]);
+    li.style.setProperty('--fm', p.m[0]); li.style.setProperty('--cm', p.m[1]);
+    ol.append(li);
+  }
+  // Ciudad en el horizonte
+  const ciudad = $('#ciudad');
+  for (let x = -10; x < 1610;) {
+    const w = azar(34, 90), h = azar(18, 52);
+    ciudad.append(svg('rect', { x: x.toFixed(0), y: (300 - h).toFixed(0), width: w.toFixed(0), height: h.toFixed(0), fill: '#0D1433' }));
+    for (let k = 0; k < 3; k++) if (Math.random() < .55) ciudad.append(svg('rect', { x: (x + azar(4, w - 8)).toFixed(0), y: (300 - h + azar(5, h - 10)).toFixed(0), width: '3', height: '4', fill: '#FFC765', opacity: azar(.35, .8).toFixed(2) }));
+    x += w + azar(-6, 10);
+  }
+  // Foquitos sobre el remate: cada uno suena una nota
+  const moldura = $('#remate-moldura'), focos = $('#focos-remate'), L = moldura.getTotalLength(), tonos = ['#FFE8A8', '#F2C14E', '#EE7A95', '#7FE0DA', '#9EE37D'];
+  for (let k = 0; k < 15; k++) {
+    const p = moldura.getPointAtLength((L * (k + .5)) / 15);
+    const f = svg('circle', { class: 'foco', cx: p.x.toFixed(1), cy: (p.y - 1).toFixed(1), r: '4.6', fill: tonos[k % tonos.length], filter: 'url(#brillo)' });
+    f.addEventListener('pointerdown', () => tocarFoco(f, k));
+    focos.append(f);
+  }
+  construirAdornos();
+}
+
+function construirAdornos() { // papel picado y banqueta: dependen del ancho
+  const papel = $('#papel'), banqueta = $('#banqueta'), colores = ['#E4007C', '#F5A300', '#00A5A8', '#8A4FD8', '#F05A28', '#2BB673'];
+  papel.replaceChildren(); banqueta.replaceChildren();
+  const n = esMovil() ? 7 : 12;
+  for (let i = 0; i < n; i++) { const b = crear('span', { className: 'banderita' }); b.style.setProperty('--c', colores[i % colores.length]); papel.append(b); }
+  if (conMovimiento()) G.to(papel.children, { rotation: () => azar(-9, 9), duration: () => azar(1.4, 2.4), ease: 'sine.inOut', repeat: -1, yoyo: true, stagger: { each: .1, from: 'random' } });
+  const zona = esMovil() ? 30 : 18, faroles = esMovil() ? 6 : 11;
+  for (let i = 0; i < faroles; i++) {
+    const x = 5 + (90 * i) / (faroles - 1);
+    if (Math.abs(x - 50) < zona) continue;
+    const f = crear('span', { className: 'farolito' }); f.style.left = `${x}%`; f.style.animationDelay = `${azar(0, 2).toFixed(2)}s`; banqueta.append(f);
+  }
+  for (const x of [50 - zona + 3, 50 + zona - 3]) {
+    banqueta.append(crear('span', { className: 'maceta-grande', style: `left:${x}%` }, svg('svg', { viewBox: '0 0 60 70', 'aria-hidden': 'true' },
+      svg('use', { href: '#hojita', x: '0', y: '14', width: '20', height: '28', transform: 'rotate(-30 10 40)' }), svg('use', { href: '#hojita', x: '40', y: '14', width: '20', height: '28', transform: 'rotate(30 50 40)' }),
+      svg('use', { href: '#flor', x: '2', y: '8', width: '30', height: '30' }), svg('use', { href: '#flor', x: '26', y: '4', width: '32', height: '32' }), svg('use', { href: '#flor', x: '14', y: '18', width: '30', height: '30' }),
+      svg('path', { d: 'M12 44H48L44 68H16Z', fill: '#A9502C' }), svg('path', { d: 'M10 40H50V46H10Z', fill: '#C0643A' }))));
+  }
+  colocarPinata();
+}
+
+function colocarPinata() { // cuelga de un cable que va del remate hacia la casa vecina
+  const casa = $('#casa'), rc = casa.getBoundingClientRect(), rr = $('.casa__remate').getBoundingClientRect(), p = $('#pinata');
+  const y = rr.top - rc.top + rr.height * .3, xRem = rr.left - rc.left + rr.width * .16, xFin = -rc.left - 24, yFin = y - 8, yCtrl = y + 30;
+  const xP = Math.max(xFin + 50, xRem * .45), t = (xP - xFin) / (xRem - xFin);
+  const yP = (1 - t) ** 2 * yFin + 2 * (1 - t) * t * yCtrl + t ** 2 * y;
+  $('#cable').setAttribute('viewBox', `0 0 ${rc.width.toFixed(0)} ${rc.height.toFixed(0)}`);
+  $('#cable-linea').setAttribute('d', `M${xFin.toFixed(1)} ${yFin.toFixed(1)}Q${((xFin + xRem) / 2).toFixed(1)} ${yCtrl.toFixed(1)} ${xRem.toFixed(1)} ${y.toFixed(1)}`);
+  p.style.left = `${(xP - p.offsetWidth / 2).toFixed(1)}px`; p.style.top = `${yP.toFixed(1)}px`;
+}
+
+/* ---------- 6. Constelación del cielo ---------- */
+const lineasDibujadas = new Set();
+function construirConstelacion() {
+  const s = $('#constelacion'), estrellas = svg('g', { class: 'c-estrellas' });
+  s.replaceChildren(svg('g', { class: 'c-lineas' }), estrellas);
+  PUNTOS.forEach(([x, y], i) => {
+    const e = svg('path', { class: 'c-estrella', d: destello(x, y, 4.2) });
+    e.dataset.dia = i + 1;
+    e.addEventListener('click', () => { const dia = i + 1; if (estado.visitadas.includes(dia) && dia <= nochesAbiertas()) abrirNoche(dia); });
+    estrellas.append(e);
+  });
+}
+function actualizarConstelacion(animar = true) {
+  const s = $('#constelacion'), vis = new Set(estado.visitadas.filter((d) => d >= 1 && d <= TOTAL)), n = nochesAbiertas();
+  s.querySelectorAll('.c-estrella').forEach((e) => {
+    const dia = +e.dataset.dia, on = vis.has(dia), [x, y] = PUNTOS[dia - 1];
+    if (on !== e.classList.contains('encendida')) e.setAttribute('d', destello(x, y, on ? 6.8 : 4.2));
+    e.classList.toggle('encendida', on);
+    e.classList.toggle('disponible', !on && dia <= n);
+  });
+  const g = s.querySelector('.c-lineas');
+  for (let a = 1; a <= TOTAL; a++) {
+    const b = a === TOTAL ? 1 : a + 1, clave = `${a}-${b}`;
+    if (!vis.has(a) || !vis.has(b) || lineasDibujadas.has(clave)) continue;
+    lineasDibujadas.add(clave);
+    const [x1, y1] = PUNTOS[a - 1], [x2, y2] = PUNTOS[b - 1], l = svg('line', { class: 'c-linea', x1, y1, x2, y2 });
+    g.append(l);
+    if (animar && conMovimiento() && window.DrawSVGPlugin) G.from(l, { drawSVG: '0%', duration: 1.3, ease: 'power2.inOut', delay: .3 });
+  }
+  const total = vis.size;
+  $('#constelacion-figura').classList.toggle('constelacion--completa', total === TOTAL);
+  $('#constelacion-texto').innerHTML = total === TOTAL ? '<strong>¡Nuestra constelación está completa!</strong> ♥'
+    : total ? `<strong>${total}</strong> de 24 estrellas encendidas` : 'Cada ventana que abras enciende una estrella';
+}
+function constelacionCarta() { // panel de cielo dentro de la carta del 24
+  const vis = new Set(estado.visitadas), s = svg('svg', { viewBox: '0 0 220 200', 'aria-hidden': 'true' });
+  const contorno = svg('path', { class: 'c-contorno', d: `M${PUNTOS.map((p) => p.join(' ')).join('L')}Z` });
+  s.append(contorno);
+  PUNTOS.forEach(([x, y], i) => { const b = (i + 1) % TOTAL; if (vis.has(i + 1) && vis.has(b + 1)) { const [x2, y2] = PUNTOS[b]; s.append(svg('line', { class: 'c-linea', x1: x, y1: y, x2, y2 })); } });
+  PUNTOS.forEach(([x, y], i) => s.append(svg('path', { class: `c-estrella${vis.has(i + 1) ? ' encendida' : ''}`, d: destello(x, y, vis.has(i + 1) ? 6.8 : 4.2) })));
+  const total = vis.size;
+  if (conMovimiento() && window.DrawSVGPlugin) setTimeout(() => {
+    G.from(contorno, { drawSVG: '0%', duration: 2.6, ease: 'power1.inOut' });
+    G.from(s.querySelectorAll('.c-estrella'), { scale: 0, transformOrigin: '50% 50%', stagger: .05, duration: .45, ease: 'back.out(3)' });
+  }, 350);
+  return crear('figure', { className: 'cielo-carta' }, s, crear('figcaption', { html: total >= TOTAL ? '<strong>Las 24 estrellas</strong> dibujan esto. ♥' : `Encendiste <strong>${total} de 24</strong> estrellas. El corazón ya está completo.` }));
+}
+/* ---------- 7. Estado de cada ventana ---------- */
+function actualizarPuertas() {
+  const n = nochesAbiertas(), hoy = diaDeHoy(n);
+  if (reloj.verificado && n > estado.maxVerificado) { estado.maxVerificado = n; guardar(); }
+  puertas.forEach((btn, i) => {
+    const dia = i + 1, d = datoDia(dia), disponible = dia <= n, visitada = disponible && estado.visitadas.includes(dia);
+    btn.dataset.estado = disponible ? 'disponible' : 'bloqueada';
+    btn.classList.toggle('es-hoy', dia === hoy);
+    btn.classList.toggle('es-visitada', visitada);
+    btn.querySelector('.v-icono').textContent = disponible ? (d.icono || '✨') : ''; // sin spoilers
+    btn.querySelector('.v-sello').textContent = (estado.retos.includes(dia) || estado.vales.includes(dia)) ? '★' : '♥';
+    btn.setAttribute('aria-label', !disponible
+      ? `Noche ${dia}, todavía cerrada. Se abre el ${cuandoAbre(dia)}.`
+      : `Noche ${dia}${dia === hoy ? ', la de hoy' : ''}: ${visitada ? `ya abierta, «${sinEtiquetas(nombres(d.titulo))}»` : 'lista para abrir'}.`);
+  });
+  if (abiertasPrevias >= 0 && n > abiertasPrevias && reloj.verificado) { // medianoche con la página abierta
+    for (let d = abiertasPrevias + 1; d <= n; d++) encenderVentana(puertas[d - 1]);
+    if (abiertasPrevias > 0 || n === 1) { toast(`✨ ¡Se encendió la ventana ${n}!`); sonido.desbloqueo(); }
+  }
+  abiertasPrevias = n;
+  actualizarConstelacion();
+}
+function encenderVentana(btn) {
+  if (!conMovimiento()) return;
+  const r = btn.querySelector('.v-resplandor');
+  G.fromTo(r, { opacity: 0 }, { opacity: 1, duration: .08, repeat: 7, yoyo: true, ease: 'steps(1)', onComplete: () => G.set(r, { clearProps: 'all' }) });
+}
+
+/* ---------- 8. Tocar (como al pedir posada), abrir y leer ---------- */
+const golpes = new Map();
+function alTocar(dia, ev) {
+  const btn = puertas[dia - 1], n = nochesAbiertas();
+  sonido.iniciar();
+  if (dia > n) return tocarCerrada(dia, btn);
+  if (btn.classList.contains('abriendo')) return;
+  const visitada = estado.visitadas.includes(dia), teclado = ev && ev.detail === 0;
+  if (visitada || teclado || !conMovimiento()) return abrirVentana(dia, !visitada);
+  const necesarios = dia === TOTAL ? 3 : 2, ahoraMs = performance.now(), g = golpes.get(dia) || { n: 0, t: 0 };
+  if (ahoraMs - g.t > 2600) g.n = 0;
+  g.n++; g.t = ahoraMs; golpes.set(dia, g);
+  sonido.toc(dia === TOTAL);
+  sacudir(btn, false);
+  if (g.n >= necesarios) {
+    golpes.delete(dia);
+    burbuja(btn, dia === TOTAL ? '¡Adelante, es Nochebuena! ✨' : '¡Pásale! ✨');
+    setTimeout(() => abrirVentana(dia, true), 280);
+    return;
+  }
+  burbuja(btn, (dia === TOTAL ? ['¿Quién es? 👀', '¡Ya voy! 🕯️'] : ['¿Quién es? 👀'])[g.n - 1] || 'toc, toc…');
+}
+function tocarCerrada(dia, btn) {
+  sonido.toc(false); setTimeout(() => sonido.toc(false), 170);
+  sacudir(btn, true);
+  if (!reloj.verificado) return toast(estado.maxVerificado ? '📡 Sin conexión no podemos confirmar si esta noche ya se abrió. Inténtalo en un momento.' : '🔒 Necesitamos verificar la fecha para abrir las ventanas. Revisa tu conexión.');
+  burbuja(btn, 'zZz… 💤');
+  const p = partes(ahora()), faltan = Math.round((Date.UTC(CONFIG.anio, 11, dia) - Date.UTC(p.anio, p.mes - 1, p.dia)) / 864e5);
+  const extra = faltan <= 0 ? ` (hoy a las ${FMT_HORA.format(APERTURAS[dia - 1])})` : faltan === 1 ? ' (¡mañana!)' : ` (faltan ${faltan} noches)`;
+  toast(`🌙 Aún no hay nadie en casa… La ventana ${dia} se abre el ${cuandoAbre(dia)}${extra}.`);
+}
+function sacudir(btn, cerrada) {
+  if (!conMovimiento()) return;
+  G.fromTo(btn, { x: 0 }, { x: cerrada ? 2 : 3, duration: .05, repeat: 5, yoyo: true, ease: 'none', clearProps: 'x' });
+  if (cerrada) return;
+  const puerta = btn.classList.contains('ventana--puerta'), hojas = btn.querySelectorAll('.v-hoja');
+  G.to(hojas, { rotationY: (i, el) => (el.classList.contains('v-hoja--der') ? 1 : -1) * (puerta ? -1 : 1) * 7, duration: .09, yoyo: true, repeat: 3, ease: 'power1.inOut', onComplete: () => G.set(hojas, { clearProps: 'transform' }) });
+  const r = btn.querySelector('.v-resplandor');
+  G.fromTo(r, { opacity: .5 }, { opacity: 1, duration: .16, yoyo: true, repeat: 1, onComplete: () => G.set(r, { clearProps: 'all' }) });
+  btn.querySelectorAll('.v-aldaba').forEach((a) => G.fromTo(a, { rotationX: 0 }, { rotationX: 55, duration: .12, yoyo: true, repeat: 1, ease: 'power2.out' }));
+}
+function burbuja(btn, texto) {
+  btn.querySelector('.burbuja')?.remove();
+  const b = crear('span', { className: 'burbuja', texto, 'aria-hidden': 'true' });
+  btn.append(b);
+  if (!conMovimiento()) return setTimeout(() => b.remove(), 1600);
+  G.timeline({ onComplete: () => b.remove() })
+    .fromTo(b, { xPercent: -50, x: 0, y: 8, opacity: 0, scale: .8 }, { y: 0, opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)' })
+    .to(b, { y: -12, opacity: 0, duration: .4, delay: 1.1 });
+}
+
+function abrirVentana(dia, primera) {
+  const btn = puertas[dia - 1], celda = btn.closest('.v-celda');
+  if (!estado.visitadas.includes(dia)) { estado.visitadas.push(dia); guardar(); }
+  btn.classList.add('abriendo'); celda?.classList.add('v-celda--activa');
+  const terminar = () => {
+    btn.classList.remove('abriendo'); celda?.classList.remove('v-celda--activa');
+    actualizarPuertas();
+    abrirNoche(dia, { origen: btn, conSobre: primera });
+  };
+  if (!conMovimiento()) { btn.classList.add('es-visitada'); setTimeout(terminar, 50); return; }
+  if (dia === TOTAL && primera) return granFinal(btn, terminar);
+  const interior = btn.querySelector('.v-interior'), r = btn.querySelector('.v-resplandor');
+  if (!primera) { G.fromTo(interior, { filter: 'brightness(1.7)' }, { filter: 'brightness(1)', duration: .45, clearProps: 'filter', onComplete: terminar }); return; }
+  sonido.crujido();
+  G.timeline({ onComplete: () => { G.set(r, { clearProps: 'all' }); terminar(); } })
+    .to(btn.querySelectorAll('.v-hoja'), { rotationY: (i, el) => (el.classList.contains('v-hoja--der') ? 112 : -112), duration: 1, ease: 'back.out(1.3)', stagger: .07 })
+    .fromTo(interior, { filter: 'brightness(2.3)' }, { filter: 'brightness(1)', duration: .9, ease: 'power2.out', clearProps: 'filter' }, .15)
+    .fromTo(r, { opacity: 1, scale: 1.5 }, { opacity: .5, scale: 1, duration: 1 }, .15);
+}
+
+function granFinal(btn, terminar) { // la casa entera se enciende y el portón se abre
+  const hojas = btn.querySelectorAll('.v-hoja'), r = btn.getBoundingClientRect(), luz = $('#inundacion');
+  const resplandores = puertas.filter((b) => b !== btn).map((b) => b.querySelector('.v-resplandor'));
+  G.set(luz, { x: r.left + r.width / 2, y: r.top + r.height * .6, scale: .04, opacity: 0 });
+  sonido.cajita();
+  G.timeline({ onComplete: () => { G.set(resplandores, { clearProps: 'all' }); terminar(); } })
+    .to(resplandores, { opacity: 1, duration: .35, stagger: { each: .05, from: 'random' } })
+    .to(hojas, { rotationY: (i, el) => (el.classList.contains('v-hoja--der') ? -100 : 100), duration: 1.8, ease: 'power2.inOut' }, '-=.5')
+    .to(luz, { opacity: 1, scale: 1, duration: 1.3, ease: 'power2.in' }, '-=1.1')
+    .add(fuegosArtificiales, '-=.4')
+    .to(luz, { opacity: 0, duration: 1, ease: 'power1.out' }, '+=.1');
+}
+
+const sobre = $('#sobre'), carta = $('#tarjeta');
+let latidoLacre = null, lacreRoto = false, disparoModal = null;
+function abrirNoche(dia, { origen = null, conSobre = false } = {}) {
+  const d = datoDia(dia);
+  diaAbierto = dia;
+  modal.classList.toggle('modal--final', dia === TOTAL);
+  $('#modal-meta').replaceChildren(
+    crear('span', { className: 'carta__num', texto: String(dia) }),
+    crear('span', { texto: FMT_LARGO.format(APERTURAS[dia - 1]) }),
+    crear('span', { className: 'carta__tipo', texto: `${d.icono || '✨'} ${NOMBRE_TIPO[d.tipo] || 'Sorpresa'}` }));
+  $('#modal-titulo').textContent = sinEtiquetas(nombres(d.titulo));
+  $('#modal-contenido').replaceChildren(renderizar(d));
+  $('#modal-anterior').disabled = dia <= 1;
+  $('#modal-siguiente').disabled = dia >= nochesAbiertas();
+  if (!modal.open) { modal.showModal(); document.body.classList.add('modal-abierto'); }
+  modal.scrollTop = 0;
+  if (conSobre && origen && conMovimiento()) return mostrarSobre(dia, origen);
+  sobre.hidden = true; carta.style.visibility = '';
+  if (conMovimiento()) G.fromTo(carta, { y: 26, opacity: 0, scale: .97 }, { y: 0, opacity: 1, scale: 1, duration: .55, ease: 'power3.out', clearProps: 'transform,opacity' });
+  enfocarCarta();
+  if (dia === TOTAL) celebrarCarta();
+}
+const enfocarCarta = () => $('#modal-titulo').focus({ preventScroll: true });
+function mostrarSobre(dia, origen) {
+  lacreRoto = false; sobre.hidden = false; carta.style.visibility = 'hidden';
+  sobre.classList.toggle('sobre--oro', dia === TOTAL);
+  $('#sobre-para').textContent = `Para ${CONFIG.para}`;
+  G.set([sobre, '.sobre__solapa', '.lacre__mitad', '.sobre__carta', '#sobre-pista'], { clearProps: 'all' });
+  G.set('#lacre', { xPercent: -50, yPercent: -50, scale: 1 });
+  const ro = origen.getBoundingClientRect(), rs = sobre.getBoundingClientRect();
+  const dx = ro.left + ro.width / 2 - (rs.left + rs.width / 2), dy = ro.top + ro.height / 2 - (rs.top + rs.height / 2);
+  const vuelo = window.MotionPathPlugin ? { motionPath: { path: [{ x: dx * .4, y: Math.min(dy, 0) - 110 }, { x: 0, y: 0 }], curviness: 1.3 } } : { x: 0, y: 0 };
+  G.set(sobre, { x: dx, y: dy, scale: .1, rotation: -16, opacity: 0 });
+  sonido.papel();
+  G.timeline()
+    .to(sobre, { ...vuelo, scale: 1, rotation: 0, opacity: 1, duration: 1.1, ease: 'power3.inOut' })
+    .fromTo('#sobre-pista', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .4 })
+    .add(() => {
+      latidoLacre = G.to('#lacre', { scale: 1.08, duration: .7, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+      $('#lacre').focus({ preventScroll: true });
+    });
+}
+function romperLacre() {
+  if (lacreRoto || sobre.hidden || !G) return;
+  lacreRoto = true; latidoLacre?.kill(); sonido.lacre();
+  G.timeline({ onComplete: revelarCarta })
+    .to('#sobre-pista', { opacity: 0, duration: .2 })
+    .to('.lacre__mitad--a', { x: -30, y: 80, rotation: -55, opacity: 0, duration: .75, ease: 'power2.in' }, 0)
+    .to('.lacre__mitad--b', { x: 30, y: 88, rotation: 48, opacity: 0, duration: .75, ease: 'power2.in' }, 0)
+    .to('.sobre__solapa', { rotationX: 180, duration: .6, ease: 'power2.inOut' }, .12)
+    .set('.sobre__solapa', { zIndex: -1 }, .42)
+    .to('.sobre__carta', { y: '-62%', duration: .65, ease: 'power2.out' }, .55);
+}
+function revelarCarta() {
+  carta.style.visibility = '';
+  sonido.papel();
+  G.timeline({ onComplete: () => { sobre.hidden = true; enfocarCarta(); if (diaAbierto === TOTAL) celebrarCarta(); } })
+    .fromTo(carta, { y: 70, scale: .55, opacity: 0, rotationX: 14 }, { y: 0, scale: 1, opacity: 1, rotationX: 0, duration: .8, ease: 'power3.out', clearProps: 'transform,opacity' })
+    .to(sobre, { y: '+=160', opacity: 0, duration: .5, ease: 'power2.in' }, 0);
+}
+function confetiModal(opciones) {
+  if (!conMovimiento() || !window.confetti) return;
+  disparoModal = disparoModal || confetti.create($('#confeti'), { resize: true });
+  disparoModal(opciones);
+}
+function celebrarCarta() {
+  const corazon = window.confetti?.shapeFromPath ? confetti.shapeFromPath({ path: 'M12 21C12 21 3 14.6 3 8.9C3 6 5.3 4 8 4C9.7 4 11.1 4.9 12 6.1C12.9 4.9 14.3 4 16 4C18.7 4 21 6 21 8.9C21 14.6 12 21 12 21Z' }) : null;
+  const base = { particleCount: 90, spread: 100, startVelocity: 38, origin: { y: .3 }, colors: ['#F2C14E', '#EE7A95', '#D72A3F', '#FFF1CF'], scalar: 1.15, shapes: corazon ? [corazon, 'circle'] : ['circle'] };
+  confetiModal(base);
+  setTimeout(() => confetiModal({ ...base, particleCount: 60, angle: 60, origin: { x: .15, y: .45 } }), 350);
+  setTimeout(() => confetiModal({ ...base, particleCount: 60, angle: 120, origin: { x: .85, y: .45 } }), 650);
+}
+function irANoche(dia) {
+  if (dia < 1 || dia > nochesAbiertas()) return;
+  if (!estado.visitadas.includes(dia)) { estado.visitadas.push(dia); guardar(); }
+  sonido.papel(); abrirNoche(dia); actualizarPuertas();
+}
+
+/* ---------- 9. Contenido de la carta ---------- */
+function renderizar(d) {
+  const f = document.createDocumentFragment();
+  const poner = (...nodos) => nodos.forEach((n) => { if (n) f.append(n); }); // ignora medios vacíos
+  const falta = (que) => PRUEBA ? crear('p', { className: 'aviso-prueba', texto: `🛠️ Modo prueba: falta ${que} en la noche ${d.dia}. Este aviso no lo ve tu pareja.` }) : null;
+  if (d.dia === TOTAL) poner(constelacionCarta());
+  if ('foto' in d) poner(d.foto ? crear('figure', { className: 'polaroid' }, crear('img', { src: d.foto, alt: nombres(d.pie || d.titulo), loading: 'lazy' }), d.pie ? crear('figcaption', { texto: nombres(d.pie) }) : null) : falta('la foto (campo foto)'));
+  if ('fotos' in d) poner(d.fotos.length ? crear('div', { className: 'galeria' }, ...d.fotos.map((src, i) => crear('img', { src, alt: `Foto ${i + 1} de ${d.fotos.length}`, loading: 'lazy' }))) : falta('las fotos (campo fotos)'));
+  if (d.texto) { // letra capitular solo si el primer párrafo es largo (no en saludos como «Sofía:»)
+    const t = crear('div', { className: 'texto', html: parrafos(d.texto) });
+    if ((t.firstElementChild?.textContent.length || 0) > 70) t.classList.add('capitular');
+    poner(t);
+  }
+  if (d.lista?.length) poner(crear('ul', { className: 'lista-corazones' }, ...d.lista.map((x) => crear('li', { html: nombres(x) }))));
+  if (d.preguntas?.length) poner(crear('div', { className: 'preguntas' }, ...d.preguntas.map((x) => crear('p', { className: 'pregunta', texto: nombres(x) }))));
+  if (d.ingredientes?.length) poner(crear('section', {}, crear('h3', { className: 'subtitulo', texto: 'Ingredientes' }), crear('ul', { className: 'lista-corazones' }, ...d.ingredientes.map((x) => crear('li', { texto: x })))));
+  if (d.pasos?.length) poner(crear('section', {}, crear('h3', { className: 'subtitulo', texto: d.tipo === 'receta' ? 'Preparación' : 'Cómo hacerlo' }), crear('ol', { className: 'pasos' }, ...d.pasos.map((x) => crear('li', { html: nombres(x) })))));
+  if (d.posdata) poner(crear('p', { className: 'pista', html: `<b>P. D.</b> ${nombres(d.posdata)}` }));
+  if (d.firma) poner(crear('p', { className: 'firma', texto: `— ${CONFIG.de}` }));
+  if (d.cancion) poner(bloqueCancion(d.cancion));
+  if ('audio' in d) poner(d.audio ? crear('audio', { controls: true, preload: 'none', src: d.audio }) : falta('la nota de voz (campo audio)'));
+  if ('video' in d) poner(d.video ? bloqueVideo(d.video, d.formatoVideo) : falta('el video (campo video)'));
+  if (d.lugar) poner(crear('div', { className: 'acciones' }, crear('a', { className: 'btn btn--papel', href: d.lugar.mapa, target: '_blank', rel: 'noopener', texto: `📍 ${nombres(d.lugar.nombre)}` })));
+  if (d.vale) poner(bloqueVale(d));
+  if (d.tipo === 'reto') poner(bloqueReto(d));
+  if (d.pista) poner(crear('p', { className: 'pista', html: nombres(d.pista) }));
+  if (d.archivo?.url) poner(crear('div', { className: 'acciones' }, crear('a', { className: 'btn btn--tinta', href: d.archivo.url, download: '', target: '_blank', rel: 'noopener', texto: `⬇️ ${d.archivo.texto || 'Descargar'}` })));
+  if (d.postal) poner(crear('div', { className: 'acciones' }, boton('🖼️ Descargar nuestra postal', 'btn--tinta', descargarPostal)));
+  return f;
+}
+function idYouTube(url = '') {
+  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+function bloqueVideo(url, formato) {
+  const yt = idYouTube(url);
+  return crear('div', { className: `marco-video${formato === 'vertical' ? ' marco-video--vertical' : ''}` }, yt
+    ? crear('iframe', { src: `https://www.youtube-nocookie.com/embed/${yt}?rel=0`, title: 'Video', allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture', allowFullscreen: true, loading: 'lazy' })
+    : crear('video', { src: url, controls: true, playsInline: true, preload: 'metadata' }));
+}
+function bloqueCancion(c) {
+  const sp = (c.enlace || '').match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|playlist|album|episode)\/([A-Za-z0-9]+)/);
+  if (sp) return crear('div', { className: 'marco-musica' }, crear('iframe', { src: `https://open.spotify.com/embed/${sp[1]}/${sp[2]}`, height: sp[1] === 'track' ? 152 : 380, loading: 'lazy', allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture', title: nombres(c.titulo) }));
+  if (idYouTube(c.enlace)) return bloqueVideo(c.enlace, 'horizontal');
+  const busqueda = `https://open.spotify.com/search/${encodeURIComponent(c.buscar || `${c.titulo} ${c.artista || ''}`.trim())}`;
+  return crear('div', { className: 'cancion' },
+    crear('span', { className: 'cancion__disco', 'aria-hidden': 'true' }),
+    crear('span', { className: 'cancion__datos' }, crear('strong', { texto: nombres(c.titulo) }), crear('span', { texto: nombres(c.artista || '') })),
+    crear('a', { className: 'btn btn--oro btn--chico', href: c.enlace || busqueda, target: '_blank', rel: 'noopener', texto: '▶ Escuchar' }));
+}
+function bloqueVale(d) {
+  const v = d.vale, canjeado = () => estado.vales.includes(d.dia);
+  const tarjeta = crear('div', { className: `vale${canjeado() ? ' canjeado' : ''}` },
+    crear('p', { className: 'vale__eyebrow', texto: 'Vale por' }),
+    crear('p', { className: 'vale__titulo', texto: nombres(v.titulo) }),
+    v.detalle ? crear('p', { className: 'vale__detalle', texto: nombres(v.detalle) }) : null,
+    v.vigencia ? crear('p', { className: 'vale__vigencia', texto: v.vigencia }) : null,
+    crear('span', { className: 'vale__sello', texto: 'Canjeado', 'aria-hidden': 'true' }));
+  const mensaje = encodeURIComponent(`¡Hola, ${CONFIG.de}! Quiero canjear mi vale de la noche ${d.dia}: “${nombres(v.titulo)}” 💛`);
+  const wa = crear('a', { className: 'btn btn--tinta', href: `https://wa.me/${CONFIG.whatsapp || ''}?text=${mensaje}`, target: '_blank', rel: 'noopener', texto: canjeado() ? '💬 Pedirlo otra vez' : '💬 Canjear por WhatsApp' });
+  wa.addEventListener('click', () => {
+    if (canjeado()) return;
+    estado.vales.push(d.dia); guardar();
+    tarjeta.classList.add('canjeado'); wa.textContent = '💬 Pedirlo otra vez';
+    if (conMovimiento()) G.fromTo(tarjeta.querySelector('.vale__sello'), { scale: 2.4, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: 12, duration: .45, ease: 'back.out(2)' });
+    sonido.campana(1318.5, 0, .12, 1); actualizarPuertas();
+  });
+  return crear('div', {}, tarjeta, crear('div', { className: 'acciones', style: 'margin-top:1.2rem' }, wa));
+}
+function bloqueReto(d) {
+  const hecho = () => estado.retos.includes(d.dia);
+  const pintar = () => { b.textContent = hecho() ? '⭐ ¡Reto cumplido!' : '✔️ Marcar como cumplido'; b.className = `btn ${hecho() ? 'btn--papel' : 'btn--tinta'}`; b.setAttribute('aria-pressed', String(hecho())); };
+  const b = boton('', '', () => {
+    if (hecho()) estado.retos = estado.retos.filter((x) => x !== d.dia);
+    else {
+      estado.retos.push(d.dia);
+      [880, 1108.7, 1318.5].forEach((fr, i) => sonido.campana(fr, i * .09, .1, 1.2));
+      confetiModal({ particleCount: 70, spread: 80, origin: { y: .7 }, shapes: ['star'], colors: ['#F2C14E', '#F8DA8E', '#EE7A95'] });
+      toast('⭐ ¡Reto cumplido! Quedó marcado en tu ventana.');
+    }
+    guardar(); pintar(); actualizarPuertas();
+  });
+  pintar();
+  return crear('div', { className: 'acciones' }, b);
+}
+/* ---------- 10. Sonido sintetizado (sin archivos): madera, campanas y cajita musical ---------- */
+const sonido = (() => {
+  let ctx = null, maestro = null, eco = null, salidaMusica = null, temporizador = 0;
+  function iniciar() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    ctx = new AC(); maestro = ctx.createGain(); maestro.gain.value = .9; maestro.connect(ctx.destination);
+    eco = ctx.createConvolver(); // reverberación generada: suena a cajita en una habitación
+    const largo = Math.floor(ctx.sampleRate * 2.4), ir = ctx.createBuffer(2, largo, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < largo; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / largo, 3); }
+    eco.buffer = ir; const ge = ctx.createGain(); ge.gain.value = .3; eco.connect(ge).connect(maestro);
+    return ctx;
+  }
+  const listo = () => estado.sonido && iniciar();
+  function ruido(dur) {
+    const b = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * dur)), ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = ctx.createBufferSource(); s.buffer = b; return s;
+  }
+  function env(g, t0, pico, ataque, caida) { g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(pico, t0 + ataque); g.gain.exponentialRampToValueAtTime(.0001, t0 + ataque + caida); }
+  function campana(f, cuando = 0, vol = .12, dur = 1.5, salida = null) { // campana FM
+    if (!(salida ? ctx : listo())) return;
+    const t0 = ctx.currentTime + cuando, c = ctx.createOscillator(), m = ctx.createOscillator(), gm = ctx.createGain(), g = ctx.createGain();
+    c.frequency.value = f; m.frequency.value = f * 3.5;
+    gm.gain.setValueAtTime(f * 1.8, t0); gm.gain.exponentialRampToValueAtTime(1, t0 + dur);
+    m.connect(gm).connect(c.frequency); env(g, t0, vol, .006, dur); c.connect(g);
+    if (salida) g.connect(salida); else { g.connect(maestro); g.connect(eco); }
+    c.start(t0); m.start(t0); c.stop(t0 + dur + .1); m.stop(t0 + dur + .1);
+  }
+  function toc(fuerte = false) { // nudillos sobre madera
+    if (!listo()) return;
+    const t0 = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(fuerte ? 130 : 185, t0); o.frequency.exponentialRampToValueAtTime(fuerte ? 52 : 78, t0 + .12);
+    env(g, t0, fuerte ? .75 : .55, .004, .17); o.connect(g).connect(maestro); o.start(t0); o.stop(t0 + .22);
+    const n = ruido(.07), f = ctx.createBiquadFilter(), gn = ctx.createGain();
+    f.type = 'bandpass'; f.frequency.value = fuerte ? 850 : 1500; f.Q.value = 1.3;
+    env(gn, t0, .3, .002, .06); n.connect(f).connect(gn).connect(maestro); n.start(t0);
+  }
+  function filtrado(dur, tipo, frec, q, vol, barrido) {
+    if (!listo()) return;
+    const t0 = ctx.currentTime, n = ruido(dur), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = tipo; f.Q.value = q; f.frequency.setValueAtTime(frec, t0);
+    if (barrido) { f.frequency.linearRampToValueAtTime(barrido[0], t0 + dur * .5); f.frequency.linearRampToValueAtTime(barrido[1], t0 + dur * .95); }
+    env(g, t0, vol, Math.min(.06, dur * .2), dur * .85); n.connect(f).connect(g).connect(maestro); n.start(t0);
+  }
+  function miau() {
+    if (!listo()) return;
+    const t0 = ctx.currentTime, o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(480, t0); o.frequency.linearRampToValueAtTime(820, t0 + .18); o.frequency.linearRampToValueAtTime(430, t0 + .55);
+    f.type = 'lowpass'; f.frequency.value = 1700; env(g, t0, .13, .05, .55); o.connect(f).connect(g).connect(maestro); o.start(t0); o.stop(t0 + .65);
+  }
+  // «Noche de paz» (Franz X. Gruber, 1818, dominio público) en cajita musical
+  const M = (n) => 440 * 2 ** ((n - 69) / 12);
+  const NOCHE_DE_PAZ = [[67,1.5],[69,.5],[67,1],[64,3],[67,1.5],[69,.5],[67,1],[64,3],[74,2],[74,1],[71,3],[72,2],[72,1],[67,3],[69,2],[69,1],[72,1.5],[71,.5],[69,1],[67,1.5],[69,.5],[67,1],[64,3],[69,2],[69,1],[72,1.5],[71,.5],[69,1],[67,1.5],[69,.5],[67,1],[64,3],[74,2],[74,1],[77,1.5],[74,.5],[71,1],[72,3],[76,3],[72,1],[67,1],[64,1],[67,1.5],[65,.5],[62,1],[60,6]];
+  function melodia(salida) { let t = .05; for (const [n, b] of NOCHE_DE_PAZ) { campana(M(n + 12), t, .085, 1.3, salida); t += b * .36; } return t; }
+  function nuevaSalida() { const s = ctx.createGain(); s.gain.value = .9; s.connect(maestro); s.connect(eco); return s; }
+  let musica = false;
+  return {
+    iniciar, campana, toc, miau,
+    crujido: () => filtrado(.8, 'bandpass', 360, 10, .2, [860, 520]),
+    papel: () => filtrado(.45, 'bandpass', 2600, .8, .12),
+    lacre: () => { filtrado(.12, 'highpass', 1800, .7, .5); toc(false); },
+    desbloqueo: () => [1046.5, 1318.5, 1568].forEach((f, i) => campana(f, i * .09, .1, 1.2)),
+    cajita: () => { if (!musica && listo()) melodia(nuevaSalida()); },
+    get musica() { return musica; },
+    alternarMusica() {
+      if (!iniciar()) return false;
+      musica = !musica; clearTimeout(temporizador);
+      if (salidaMusica) { const s = salidaMusica; s.gain.setTargetAtTime(0, ctx.currentTime, .08); setTimeout(() => s.disconnect(), 700); salidaMusica = null; }
+      if (musica) { salidaMusica = nuevaSalida(); const bucle = () => { if (!salidaMusica) return; temporizador = setTimeout(bucle, (melodia(salidaMusica) + 2.5) * 1000); }; bucle(); }
+      return musica;
+    }
+  };
+})();
+function pintarBotonesSonido() {
+  const s = $('#btn-sonido'), m = $('#btn-musica');
+  s.textContent = estado.sonido ? '🔊 Sonido' : '🔇 Sin sonido'; s.setAttribute('aria-pressed', String(estado.sonido));
+  m.textContent = sonido.musica ? '🎵 Música: sí' : '🎵 Música'; m.setAttribute('aria-pressed', String(sonido.musica));
+}
+
+/* ---------- 11. Avisos y juguetes: foquitos, gato, piñata, estrellas fugaces y fuegos ---------- */
+let temporizadorToast = 0;
+function toast(msg) {
+  const t = $('#toast'), destino = modal.open ? modal : document.body; // dentro del modal se ve encima
+  if (t.parentNode !== destino) destino.append(t);
+  t.textContent = msg; t.classList.add('visible');
+  clearTimeout(temporizadorToast);
+  temporizadorToast = setTimeout(() => t.classList.remove('visible'), 4000);
+}
+const ESCALA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32, 2637.02, 3135.96, 3520];
+function tocarFoco(f, k) {
+  sonido.iniciar(); sonido.campana(ESCALA[k % ESCALA.length], 0, .11, 1.3);
+  if (G) G.fromTo(f, { scale: 1.9, transformOrigin: '50% 50%' }, { scale: 1, duration: .7, ease: 'elastic.out(1, .35)' });
+}
+function maullar() {
+  sonido.iniciar(); sonido.miau();
+  if (conMovimiento()) {
+    G.fromTo('#gato-cola', { rotation: 0, svgOrigin: '42 56' }, { rotation: 20, duration: .18, yoyo: true, repeat: 3, ease: 'sine.inOut' });
+    G.fromTo('#gato-ojos', { scaleY: 1, svgOrigin: '30 28' }, { scaleY: .1, duration: .08, yoyo: true, repeat: 1 });
+  }
+  toast(['Miau 🐈‍⬛ (el gato también cuenta los días)', 'Miau. El gato aprueba este calendario.', 'Miau… ¿y mi ventana?'][Math.floor(Math.random() * 3)]);
+}
+function parpadeoGato() {
+  G.to('#gato-ojos', { scaleY: .1, svgOrigin: '30 28', duration: .08, yoyo: true, repeat: 1, delay: azar(2, 7), onComplete: parpadeoGato });
+}
+function construirPicos() {
+  const colores = ['#E4007C', '#F5A300', '#00A5A8', '#8A4FD8', '#F05A28', '#2BB673', '#D72A3F'], picos = $('#pinata-picos');
+  picos.replaceChildren();
+  for (let k = 0; k < 7; k++) {
+    const a = 360 / 14 + k * (360 / 7), c = colores[k], c2 = colores[(k + 3) % 7];
+    picos.append(svg('g', { class: 'pico', transform: `rotate(${a.toFixed(1)})` },
+      svg('path', { d: 'M-9-14L0-52L9-14Z', fill: c }), svg('path', { d: 'M-5.6-27L0-41L5.6-27Z', fill: c2 }),
+      svg('g', { stroke: c2, 'stroke-width': '1.8', 'stroke-linecap': 'round' }, svg('line', { x1: '0', y1: '-52', x2: '-4', y2: '-62' }), svg('line', { x1: '0', y1: '-52', x2: '0', y2: '-64' }), svg('line', { x1: '0', y1: '-52', x2: '4', y2: '-62' }))));
+  }
+}
+let golpesPinata = 0, pinataRota = false;
+function golpearPinata() {
+  if (pinataRota) return;
+  sonido.iniciar(); sonido.toc(true); golpesPinata++;
+  if (conMovimiento()) G.fromTo('#pinata-cuerpo', { rotation: (golpesPinata % 2 ? 1 : -1) * 30, svgOrigin: '0 -112' }, { rotation: 0, duration: 1.7, ease: 'elastic.out(1, .22)' });
+  if (golpesPinata < 5) return burbuja($('#pinata'), ['¡Dale! 🪅', '¡Dale, dale, dale!', '¡No pierdas el tino!', '¡Ya casi!'][golpesPinata - 1]);
+  pinataRota = true;
+  const r = $('#pinata').getBoundingClientRect(), origin = { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height * .7) / innerHeight };
+  if (window.confetti && conMovimiento()) {
+    const dulces = confetti.shapeFromText ? ['🍬', '🍭', '🍊', '🍫', '⭐'].map((text) => confetti.shapeFromText({ text, scalar: 2.2 })) : ['circle'];
+    confetti({ particleCount: 60, spread: 130, startVelocity: 24, gravity: 1.1, ticks: 230, origin, shapes: dulces, scalar: 2.2, zIndex: 60 });
+  }
+  if (conMovimiento()) {
+    if (window.Physics2DPlugin) G.to('.pico', { physics2D: { velocity: () => azar(160, 280), angle: () => azar(200, 340), gravity: 650 }, rotation: () => azar(-220, 220), opacity: 0, duration: 1.6 });
+    G.to('#pinata-cuerpo circle', { opacity: 0, duration: .3 });
+  }
+  toast('🍬 ¡Rompiste la piñata! Dulces para los dos.');
+  setTimeout(() => {
+    golpesPinata = 0; pinataRota = false; construirPicos();
+    if (G) { G.set('#pinata-cuerpo circle', { opacity: 1 }); G.from('#pinata-cuerpo', { y: -160, duration: 1.4, ease: 'bounce.out' }); }
+  }, 9000);
+}
+function estrellaFugaz() {
+  setTimeout(estrellaFugaz, azar(7000, 15000));
+  if (!conMovimiento() || document.hidden || modal.open) return;
+  const el = crear('button', { className: 'fugaz', type: 'button', tabIndex: -1, 'aria-hidden': 'true' });
+  document.body.append(el);
+  const x0 = innerWidth * azar(.05, .6), y0 = innerHeight * azar(.03, .3), ang = azar(18, 38), largo = azar(320, 560), rad = (ang * Math.PI) / 180;
+  el.addEventListener('click', () => {
+    sonido.iniciar(); sonido.desbloqueo();
+    toast('🌠 ¡Pide un deseo! (no se lo digas a nadie)');
+    const r = el.getBoundingClientRect();
+    if (window.confetti) confetti({ particleCount: 26, spread: 360, startVelocity: 12, ticks: 70, origin: { x: (r.left + r.width) / innerWidth, y: (r.top + r.height / 2) / innerHeight }, shapes: ['star'], colors: ['#FFF6DE', '#F2C14E'], scalar: .8, zIndex: 60 });
+    el.remove();
+  }, { once: true });
+  G.fromTo(el, { x: x0, y: y0, rotation: ang, opacity: 0 }, { x: x0 + Math.cos(rad) * largo, y: y0 + Math.sin(rad) * largo, opacity: 1, duration: 1.5, ease: 'power1.in', onComplete: () => el.remove() });
+  G.to(el, { opacity: 0, duration: .35, delay: 1.15 });
+}
+function fuegosArtificiales() {
+  if (!window.confetti || !conMovimiento()) return;
+  const fin = Date.now() + 3400, colores = ['#F2C14E', '#FFF1CF', '#EE7A95', '#7FE0DA', '#D72A3F'];
+  (function rafaga() {
+    confetti({ particleCount: 46, spread: 360, startVelocity: 24, ticks: 90, gravity: .7, decay: .92, origin: { x: azar(.15, .85), y: azar(.08, .38) }, colors: colores, shapes: ['circle', 'star'], scalar: .9, zIndex: 60 });
+    if (Date.now() < fin) setTimeout(rafaga, 260);
+  })();
+}
+
+/* ---------- 12. Cielo (estrellas y nieve que esquiva tu dedo), paralaje e intro ---------- */
+function iniciarCielo() {
+  const c = $('#cielo'), x = c.getContext('2d'), puntero = { x: -999, y: -999 };
+  let w = 0, h = 0, estrellas = [], copos = [], id = 0;
+  function medir() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    estrellas = Array.from({ length: Math.round((w * h) / 7000) }, () => ({ x: Math.random() * w, y: Math.random() * h * .85, r: azar(.3, 1.3), f: Math.random() * 6.3, v: azar(.4, 1.6) }));
+    copos = Array.from({ length: Math.round(Math.min(80, w / 14)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: azar(.6, 2.3), vy: azar(.25, .7), vx: azar(-.15, .15), o: azar(.25, .7) }));
+  }
+  function pintar(t) {
+    x.clearRect(0, 0, w, h); x.fillStyle = '#FFF6DE';
+    for (const e of estrellas) { x.globalAlpha = .25 + .75 * Math.abs(Math.sin(e.f + (t / 1000) * e.v)); x.beginPath(); x.arc(e.x, e.y, e.r, 0, 6.29); x.fill(); }
+    x.fillStyle = '#FFFFFF';
+    for (const p of copos) {
+      if (t) {
+        const dx = p.x - puntero.x, dy = p.y - puntero.y, d2 = dx * dx + dy * dy;
+        if (d2 < 9000) { const d = Math.sqrt(d2) || 1, fza = (1 - d2 / 9000) * 2.4; p.x += (dx / d) * fza; p.y += (dy / d) * fza; }
+        p.y += p.vy; p.x += p.vx + Math.sin(t / 1700 + p.r * 3) * .15;
+        if (p.y > h + 6) { p.y = -6; p.x = Math.random() * w; }
+        if (p.x < -6) p.x = w + 6; else if (p.x > w + 6) p.x = -6;
+      }
+      x.globalAlpha = p.o; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.29); x.fill();
+    }
+    x.globalAlpha = 1;
+  }
+  const bucle = (t) => { pintar(t); id = requestAnimationFrame(bucle); };
+  const arrancar = () => { cancelAnimationFrame(id); if (REDUCIR_MOV.matches) pintar(0); else id = requestAnimationFrame(bucle); };
+  medir(); arrancar();
+  addEventListener('pointermove', (e) => { puntero.x = e.clientX; puntero.y = e.clientY; }, { passive: true });
+  addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 40 || Math.abs(innerHeight - h) > 160) { medir(); if (REDUCIR_MOV.matches) pintar(0); } });
+  document.addEventListener('visibilitychange', () => (document.hidden ? cancelAnimationFrame(id) : arrancar()));
+}
+function iniciarParalaje() {
+  if (!conMovimiento()) return;
+  const capas = [['#luna', 22], ['#constelacion', 12], ['.horizonte svg', -12]].map(([sel, f]) => {
+    const el = $(sel);
+    return el && { f, x: G.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }), y: G.quickTo(el, 'y', { duration: 1.4, ease: 'power3' }) };
+  }).filter(Boolean);
+  const mover = (nx, ny) => capas.forEach((c) => { c.x(nx * c.f); c.y(ny * c.f * .6); });
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') mover(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5); }, { passive: true });
+  addEventListener('deviceorientation', (e) => { if (e.gamma != null) mover(Math.max(-1, Math.min(1, e.gamma / 35)) / 2, Math.max(-1, Math.min(1, (e.beta - 45) / 35)) / 2); }, { passive: true });
+}
+function intro() {
+  if (!conMovimiento()) return;
+  const a = $('#titulo .titulo__a');
+  let letras = a;
+  if (window.SplitText && a) { try { letras = new SplitText(a, { type: 'chars' }).chars; } catch { /* sin división */ } }
+  const tl = G.timeline({ defaults: { ease: 'power3.out' } });
+  tl.from('.eyebrow', { y: 12, opacity: 0, duration: .6 })
+    .from(letras, { yPercent: 70, opacity: 0, rotationX: -75, transformOrigin: '50% 100%', stagger: .04, duration: .9 }, '-=.25')
+    .fromTo('#titulo em', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power2.inOut', clearProps: 'clipPath' }, '-=.5')
+    .from(['#dedicatoria', '#intro', '#estado'], { y: 16, opacity: 0, stagger: .12, duration: .7 }, '-=.8')
+    .from('#luna', { y: 50, opacity: 0, duration: 1.6 }, 0)
+    .from('#constelacion .c-estrella', { scale: 0, transformOrigin: '50% 50%', stagger: { each: .03, from: 'random' }, duration: .5, ease: 'back.out(3)' }, .4)
+    .from(['.casa__remate', '.casa__muro', '.casa__banqueta'], { y: 70, opacity: 0, duration: 1.2, stagger: .08 }, .5)
+    .from('.banderita', { y: -26, opacity: 0, stagger: .05, duration: .6, ease: 'back.out(2)' }, '-=.4')
+    .from('.foco', { opacity: 0, stagger: .05, duration: .2 }, '<');
+}
+function pistaHoy() { // cada tanto, la ventana de hoy pide que la toquen
+  setTimeout(pistaHoy, azar(9000, 14000));
+  const hoy = diaDeHoy(nochesAbiertas());
+  if (!hoy || modal.open || estado.visitadas.includes(hoy)) return;
+  burbuja(puertas[hoy - 1], hoy === TOTAL ? 'Toca tres veces 🚪' : 'Tócame dos veces 👊');
+}
+function irAHoy() {
+  const hoy = diaDeHoy(nochesAbiertas());
+  if (!hoy) return;
+  const btn = puertas[hoy - 1];
+  btn.scrollIntoView({ block: 'center', behavior: REDUCIR_MOV.matches ? 'auto' : 'smooth' });
+  setTimeout(() => {
+    btn.focus({ preventScroll: true });
+    if (estado.visitadas.includes(hoy)) alTocar(hoy);
+    else burbuja(btn, hoy === TOTAL ? '¡Aquí! Toca tres veces 🚪' : '¡Aquí estoy! Tócame dos veces 👊');
+  }, REDUCIR_MOV.matches ? 0 : 650);
+}
+
+/* ---------- 13. Arranque ---------- */
+function iniciar() {
+  document.title = `${sinEtiquetas(CONFIG.titulo)} · Calendario de Adviento`;
+  const [a, b] = CONFIG.titulo.split(/<em>|<\/em>/);
+  $('#titulo').innerHTML = `<span class="titulo__a">${a.trim()}</span>${b ? ` <em>${b}</em>` : ''}`;
+  $('#dedicatoria').textContent = `Para ${CONFIG.para}, con amor de ${CONFIG.de}`;
+  $('#intro').textContent = nombres(CONFIG.intro);
+  $('#eyebrow-anio').textContent = CONFIG.anio;
+  $('#firma-pie').textContent = CONFIG.firmaPie || '';
+  document.querySelectorAll('.lacre__mitad').forEach((m) => { m.textContent = `${CONFIG.para.charAt(0)}&${CONFIG.de.charAt(0)}`; });
+  if (PRUEBA) { $('#cinta-prueba').hidden = false; $('#btn-reiniciar').hidden = false; }
+
+  construirCasa();
+  construirPicos();
+  construirConstelacion();
+  pintarBotonesSonido();
+  iniciarCielo();
+
+  $('#btn-reintentar').addEventListener('click', sincronizarYPintar);
+  $('#btn-recordatorio').addEventListener('click', descargarRecordatorio);
+  $('#btn-hoy').addEventListener('click', irAHoy);
+  $('#btn-sonido').addEventListener('click', () => { estado.sonido = !estado.sonido; guardar(); pintarBotonesSonido(); if (estado.sonido) { sonido.iniciar(); sonido.campana(1318.5, 0, .1, 1); } });
+  $('#btn-musica').addEventListener('click', () => { sonido.alternarMusica(); pintarBotonesSonido(); });
+  $('#btn-reiniciar').addEventListener('click', () => { try { localStorage.removeItem(CLAVE); } catch { /* nada */ } location.reload(); });
+  $('#pinata').addEventListener('click', golpearPinata);
+  $('#gato').addEventListener('click', maullar);
+  sobre.addEventListener('click', romperLacre);
+  $('#modal-cerrar').addEventListener('click', () => modal.close());
+  $('#modal-anterior').addEventListener('click', () => irANoche(diaAbierto - 1));
+  $('#modal-siguiente').addEventListener('click', () => irANoche(diaAbierto + 1));
+  modal.addEventListener('click', (e) => { if (e.target === modal && sobre.hidden) modal.close(); });
+  modal.addEventListener('close', () => {
+    document.body.classList.remove('modal-abierto');
+    latidoLacre?.kill(); sobre.hidden = true; carta.style.visibility = '';
+    $('#modal-contenido').replaceChildren(); // detiene audio y video
+    const t = $('#toast'); if (t.parentNode === modal) document.body.append(t);
+    puertas[diaAbierto - 1]?.focus({ preventScroll: true });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && reloj.fuente !== 'fecha simulada' && performance.now() - reloj.ultimaSync > 5 * 60 * 1000) sincronizarYPintar();
+  });
+  let espera = 0, anchoPrevio = innerWidth;
+  addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { if (Math.abs(innerWidth - anchoPrevio) > 30) { anchoPrevio = innerWidth; construirAdornos(); } else colocarPinata(); }, 200); });
+
+  actualizarPuertas();
+  pintarEstado();
+  intro();
+  sincronizarYPintar();
+  setInterval(() => { if (reloj.verificado && nochesAbiertas() !== abiertasPrevias) actualizarPuertas(); pintarEstado(); }, 1000);
+  iniciarParalaje();
+  if (conMovimiento()) {
+    G.to('.foco', { opacity: .5, duration: () => azar(.7, 1.5), repeat: -1, yoyo: true, ease: 'sine.inOut', stagger: { each: .2, from: 'random' }, delay: 2.5 });
+    parpadeoGato();
+    setTimeout(estrellaFugaz, 6000);
+    setTimeout(pistaHoy, 4500);
+  }
+  if (document.fonts) document.fonts.ready.then(colocarPinata);
+}
+iniciar();
+})();
+</script>
+</body>
+</html>
